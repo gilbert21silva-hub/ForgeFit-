@@ -11,8 +11,8 @@
 <main id="loading" class="mx-auto max-w-6xl px-4 py-20 text-center text-zinc-400">Loading your ForgeFit Gym Culture…</main>
 <main id="app" class="mx-auto hidden max-w-6xl px-4 py-8 sm:px-6">
 <section class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-black uppercase tracking-[.18em] text-amber-400">ForgeFit Gym Culture</p><h1 class="mt-2 text-4xl font-black">Your Gym Culture Wall</h1><p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Create posts, manage privacy, and build your approved ForgeFit connections.</p></div><div id="identityBadge" class="rounded-xl border border-white/10 bg-zinc-900 px-4 py-3 text-sm font-bold"></div></section>
-<nav class="mt-7 flex gap-2 overflow-x-auto" aria-label="Gym Culture sections"><a href="/community-feed" class="rounded-xl border border-violet-400/30 bg-violet-400/5 px-5 py-3 text-sm font-black text-violet-300">Community Feed →</a><button class="social-tab rounded-xl border border-white/10 px-5 py-3 text-sm font-black" data-tab="wall" aria-selected="true">My Wall</button><button class="social-tab rounded-xl border border-white/10 px-5 py-3 text-sm font-black" data-tab="connections" aria-selected="false">Connections</button></nav>
-<div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px]">
+<nav class="mt-7 flex gap-2 overflow-x-auto" aria-label="Gym Culture sections"><a href="/community-feed" class="rounded-xl border border-violet-400/30 bg-violet-400/5 px-5 py-3 text-sm font-black text-violet-300">Community Feed →</a><button class="social-tab rounded-xl border border-white/10 px-5 py-3 text-sm font-black" data-tab="wall" aria-selected="true">My Wall</button><button class="social-tab rounded-xl border border-white/10 px-5 py-3 text-sm font-black" data-tab="connections" aria-selected="false">Connections</button><button type="button" class="social-tab rounded-xl border border-white/10 px-5 py-3 text-sm font-black" data-tab="forum" aria-selected="false">Forum</button></nav>
+<div id="socialLayout" class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px]">
 <div>
 <section id="composer" class="rounded-3xl border border-amber-400/20 bg-zinc-900/80 p-5 sm:p-6">
 <h2 class="text-xl font-black">Create a post</h2><p class="mt-1 text-xs text-zinc-500">Share an update, photo, or workout video up to 100 MB.</p>
@@ -20,7 +20,26 @@
 <div class="grid gap-3 sm:grid-cols-2"><label class="text-xs font-bold text-zinc-400">Photo or video<input id="postMedia" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" class="mt-2 block w-full rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-sm"></label>
 <label class="text-xs font-bold text-zinc-400">Who can see it?<select id="postAudience" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm"><option value="connections">My connections</option><option value="private">Only me</option><option value="public">All ForgeFit members</option></select></label></div>
 <button id="postButton" class="grad rounded-xl px-5 py-3 font-black text-zinc-950">Post to my wall</button><p id="postStatus" class="hidden rounded-xl border px-4 py-3 text-sm"></p></form></section>
+<section id="forumComposer" class="hidden rounded-3xl border border-amber-400/20 bg-zinc-900/80 p-5 sm:p-6">
+  <h2 class="text-xl font-black">Start a discussion</h2>
+  <p class="mt-1 text-sm text-zinc-400">Signed-in ForgeFit members can read and reply.</p>
+  <form id="forumForm" class="mt-4 grid gap-4">
+    <label class="grid gap-2 text-sm font-bold">Subject
+      <input id="forumSubject" required maxlength="120" class="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 font-normal">
+    </label>
+    <label class="grid gap-2 text-sm font-bold">Opening message
+      <textarea id="forumBody" required maxlength="3000" rows="4" class="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 font-normal"></textarea>
+    </label>
+    <button id="forumSubmit" class="grad justify-self-start rounded-xl px-5 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">Post topic</button>
+  </form>
+  <p id="forumStatus" role="status" class="hidden"></p>
+</section>
 <section id="feedTools" class="hidden mt-6 flex flex-col gap-3 rounded-2xl border border-white/10 bg-zinc-900/60 p-4 sm:flex-row sm:items-center sm:justify-between"><div><h2 class="font-black">Community Feed</h2><p class="mt-1 text-xs text-zinc-500">Public posts help you discover people. Connection posts keep you close to your circle.</p></div><label class="text-xs font-bold text-zinc-400">Show <select id="feedFilter" class="ml-2 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-white"><option value="all">All visible posts</option><option value="public">Public posts</option><option value="connections">My connections</option></select></label></section><section id="postList" class="mt-5 space-y-5"></section>
+<nav id="forumPages" aria-label="Forum pages" class="mt-5 hidden items-center justify-between gap-3">
+  <button id="forumNewer" type="button" class="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-bold disabled:opacity-40">Newer topics</button>
+  <span id="forumPageNumber" aria-live="polite" class="text-sm text-zinc-400"></span>
+  <button id="forumOlder" type="button" class="rounded-lg border border-zinc-700 px-4 py-2 text-sm font-bold disabled:opacity-40">Older topics</button>
+</nav>
 </div>
 <aside class="space-y-5">
 <section class="rounded-3xl border border-violet-400/20 bg-violet-400/5 p-5"><h2 class="font-black text-violet-300">Discover your community</h2><p class="mt-2 text-sm leading-6 text-zinc-400">See someone with similar goals? Send a connection request from their public post or browse members.</p><button id="discoverMembersButton" type="button" class="mt-4 w-full rounded-xl bg-violet-400 px-4 py-3 text-sm font-black text-zinc-950">Find members →</button></section><section class="rounded-3xl border border-white/10 bg-zinc-900/70 p-5"><h2 class="font-black">Built around trust</h2><ul class="mt-3 space-y-3 text-sm leading-5 text-zinc-400"><li>• Professional–client posts unlock after service terms are accepted.</li><li>• Client connections require approval.</li><li>• Every post has its own privacy setting.</li></ul></section>
@@ -33,8 +52,11 @@
 </section>
 </main>
 <script>
-const sb=window.forgefitSupabase;let me=null,myProfile=null,isPro=false,posts=[],profiles={},likes=[],comments=[],connections=[],blocked=[],activeTab='wall',feedFilter='all';
-const $=id=>document.getElementById(id);function notice(text,bad=false){const e=$('postStatus');e.textContent=text;e.className='rounded-xl border px-4 py-3 text-sm '+(bad?'border-rose-400/30 text-rose-300':'border-emerald-400/30 text-emerald-300')}
+const sb=window.forgefitSupabase;let me=null,myProfile=null,isPro=false,profiles={},connections=[],blocked=[],activeTab='wall',feedFilter='all';
+const discussionLists = new Map();
+const forumPageSize = 20;
+let forumPage = 0;
+const $=id=>document.getElementById(id);function notice(text,bad=false){const e=$(activeTab==='forum'?'forumStatus':'postStatus');e.textContent=text;e.className='mt-3 rounded-xl border px-4 py-3 text-sm '+(bad?'border-rose-400/30 text-rose-300':'border-emerald-400/30 text-emerald-300')}
 function escapeTime(v){return new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}
 async function load(){
  const auth=await sb.auth.getUser();me=auth.data.user;if(!me){location.replace('/auth?next=%2Fgym-culture');return}
@@ -42,41 +64,193 @@ async function load(){
  if(profileResult.error)throw profileResult.error;myProfile=profileResult.data;profiles[me.id]=myProfile;isPro=!!proResult.data;
  $('dashboardLink').href=isPro?'/professional-dashboard':'/dashboard';$('identityBadge').textContent=(myProfile.display_name||me.email)+' · '+(isPro?'Professional':'Client');
  await Promise.all([loadPosts(),loadConnections()]);$('loading').classList.add('hidden');$('app').classList.remove('hidden');render();
+ if(new URLSearchParams(location.search).get('tab')==='forum') await switchTab('forum');
 }
-async function loadPosts(){
- const result=await sb.from('social_posts').select('*').order('created_at',{ascending:false}).limit(100);if(result.error)throw result.error;posts=result.data||[];
- const ids=[...new Set(posts.map(p=>p.author_id))],postIds=posts.map(p=>p.id);
- if(ids.length){const pr=await sb.from('profiles').select('id,display_name').in('id',ids);(pr.data||[]).forEach(p=>profiles[p.id]=p)}
- if(postIds.length){const [lr,cr]=await Promise.all([sb.from('social_post_likes').select('*').in('post_id',postIds),sb.from('social_post_comments').select('*').in('post_id',postIds).order('created_at')]);likes=lr.data||[];comments=cr.data||[];const commentAuthors=[...new Set(comments.map(c=>c.author_id))];if(commentAuthors.length){const pr=await sb.from('profiles').select('id,display_name').in('id',commentAuthors);(pr.data||[]).forEach(p=>profiles[p.id]=p)}}
+async function loadPosts(forum = activeTab === 'forum') {
+  let query = sb.from('social_posts').select('*');
+  query = forum ? query.not('forum_subject', 'is', null) : query.is('forum_subject', null);
+  const page = forumPage;
+  query = query.order('created_at', { ascending: false }).order('id', { ascending: false });
+  const result = await (forum ? query.range(page * forumPageSize, (page + 1) * forumPageSize) : query.limit(100));
+  if (result.error) throw result.error;
+  const records = result.data || [];
+  const posts = forum ? records.slice(0, forumPageSize) : records;
+  const postIds = posts.map(post => post.id);
+  let likes = [], comments = [];
+  if (postIds.length) {
+    const [reactions, replies] = await Promise.all([
+      sb.from('social_post_likes').select('*').in('post_id', postIds),
+      sb.from('social_post_comments').select('*').in('post_id', postIds).order('created_at')
+    ]);
+    if (forum && replies.error) throw replies.error;
+    likes = reactions.data || [];
+    comments = replies.data || [];
+    const ids = [...new Set([...posts, ...comments].map(entry => entry.author_id))];
+    const names = await sb.from('profiles').select('id,display_name').in('id', ids);
+    (names.data || []).forEach(profile => profiles[profile.id] = profile);
+  }
+  if (!forum || page === forumPage) discussionLists.set(forum, { posts, likes, comments, hasOlder: records.length > forumPageSize });
 }
 async function loadConnections(){
  const [c,b]=await Promise.all([sb.from('social_connections').select('*').order('created_at',{ascending:false}),sb.from('social_blocks').select('*')]);connections=c.data||[];blocked=b.data||[];
  const ids=[...new Set(connections.flatMap(x=>[x.requester_id,x.addressee_id]).filter(x=>x!==me.id))];if(ids.length){const pr=await sb.from('profiles').select('id,display_name').in('id',ids);(pr.data||[]).forEach(p=>profiles[p.id]=p)}
  renderConnections();
 }
-function switchTab(tab){activeTab=tab;document.querySelectorAll('.social-tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));$('connectionsPanel').classList.toggle('hidden',tab!=='connections');$('feedTools').classList.toggle('hidden',tab!=='feed');document.querySelector('.grid.lg\\:grid-cols-\\[minmax\\(0\\,1fr\\)_310px\\]').classList.toggle('hidden',tab==='connections');if(tab!=='connections')renderPosts()}
+async function switchTab(tab) {
+  activeTab = tab;
+  const forum = tab === 'forum';
+  document.querySelectorAll('.social-tab').forEach(button => {
+    button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+  });
+  $('connectionsPanel').classList.toggle('hidden', tab !== 'connections');
+  $('feedTools').classList.toggle('hidden', tab !== 'feed');
+  $('socialLayout').classList.toggle('hidden', tab === 'connections');
+  $('composer').classList.toggle('hidden', forum);
+  $('forumComposer').classList.toggle('hidden', !forum);
+  $('forumPages').classList.toggle('hidden', !forum);
+  if (tab === 'connections') return;
+  if (!forum) {
+    renderPosts();
+    return;
+  }
+  $('forumStatus').classList.add('hidden');
+  renderPosts();
+  try {
+    await loadPosts(true);
+    if (activeTab === 'forum') renderPosts();
+  } catch (error) {
+    if (activeTab === 'forum') notice('Could not load discussions. Open Forum again to retry.', true);
+  }
+}
 document.querySelectorAll('.social-tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('feedFilter').onchange=e=>{feedFilter=e.target.value;renderPosts()};$('discoverMembersButton').onclick=()=>switchTab('connections');
 function render(){renderPosts();renderConnections()}
 async function mediaUrl(path){if(!path)return null;const r=await sb.storage.from('social-media').createSignedUrl(path,3600);return r.data?.signedUrl||null}
 function renderPosts(){
- const list=$('postList');list.replaceChildren();const shown=posts.filter(p=>activeTab==='wall'?p.author_id===me.id:(p.audience!=='private'&&(feedFilter==='all'||p.audience===feedFilter)));if(!shown.length){list.innerHTML='<div class="rounded-3xl border border-dashed border-zinc-700 p-10 text-center text-sm text-zinc-500">No posts here yet. Your first update can be simple.</div>';return}
+ const list = $('postList');
+ list.replaceChildren();
+ const forum = activeTab === 'forum';
+ const records = discussionLists.get(forum);
+ if (!records) return;
+ const { posts, likes, comments } = records;
+ if (forum) {
+   $('forumPages').classList.add('flex');
+   $('forumNewer').disabled = forumPage === 0;
+   $('forumOlder').disabled = !records.hasOlder;
+   $('forumPageNumber').textContent = 'Page ' + (forumPage + 1);
+ }
+ const shown = forum ? posts : posts.filter(post => activeTab === 'wall'
+   ? post.author_id === me.id : post.audience !== 'private' && (feedFilter === 'all' || post.audience === feedFilter));
+ if (!shown.length) {
+   const empty = document.createElement('p');
+   empty.className = 'rounded-3xl border border-dashed border-zinc-700 p-10 text-center text-sm text-zinc-400';
+   empty.textContent = forum ? 'No discussions yet. Start a topic above.' : 'No posts here yet. Your first update can be simple.';
+   list.append(empty);
+   return;
+ }
  shown.forEach(async p=>{const card=document.createElement('article');card.className='rounded-3xl border border-white/10 bg-zinc-900/80 p-5 sm:p-6';
+ if (forum) {
+   const subject = document.createElement('h3');
+   subject.className = 'mb-3 break-words text-xl font-black';
+   subject.textContent = p.forum_subject;
+   card.append(subject);
+ }
  const top=document.createElement('div');top.className='flex items-start justify-between gap-4';const who=document.createElement('div');const name=document.createElement('p');name.className='font-black';name.textContent=profiles[p.author_id]?.display_name||'ForgeFit member';const meta=document.createElement('p');meta.className='mt-1 text-xs text-zinc-500';meta.textContent=escapeTime(p.created_at)+' · '+(p.audience==='private'?'Only me':p.audience==='public'?'All members':'Connections');who.append(name,meta);
  const menu=document.createElement('div');menu.className='flex gap-3';if(p.author_id===me.id){menu.append(action('Edit','text-amber-300',()=>editPost(p)),action('Delete','text-rose-300',()=>deletePost(p)))}else{const existing=connections.find(c=>[c.requester_id,c.addressee_id].includes(me.id)&&[c.requester_id,c.addressee_id].includes(p.author_id));if(p.audience==='public'&&!existing)menu.append(action('Connect','text-violet-300',()=>requestConnection(p.author_id)));menu.append(action('Report','text-zinc-400',()=>reportPost(p)),action('Block','text-rose-300',()=>blockMember(p.author_id)))}top.append(who,menu);card.append(top);
  if(p.body){const body=document.createElement('p');body.className='mt-4 whitespace-pre-wrap text-sm leading-6 text-zinc-200';body.textContent=p.body;card.append(body)}
  if(p.media_path){const frame=document.createElement('div');frame.className='media-frame mt-4 overflow-hidden rounded-2xl border border-white/10';frame.innerHTML='<p class="p-6 text-center text-sm text-zinc-500">Loading media…</p>';card.append(frame);const url=await mediaUrl(p.media_path);if(url){frame.replaceChildren();const media=document.createElement(p.media_type==='video'?'video':'img');media.src=url;if(p.media_type==='video')media.controls=true;media.alt=p.media_type==='image'?'Shared progress photo':'';frame.append(media)}}
- const postLikes=likes.filter(x=>x.post_id===p.id),mine=postLikes.some(x=>x.user_id===me.id);const bar=document.createElement('div');bar.className='mt-4 flex items-center gap-4 border-t border-white/10 pt-4';bar.append(action((mine?'♥':'♡')+' '+postLikes.length,mine?'text-rose-300':'text-zinc-300',()=>toggleLike(p,mine)));const count=document.createElement('span');count.className='text-xs text-zinc-500';count.textContent=comments.filter(x=>x.post_id===p.id).length+' comments';bar.append(count);card.append(bar);
- const thread=document.createElement('div');thread.className='mt-4 space-y-2';comments.filter(x=>x.post_id===p.id).forEach(c=>{const row=document.createElement('div');row.className='rounded-xl bg-zinc-950 p-3 text-sm';const strong=document.createElement('strong');strong.textContent=profiles[c.author_id]?.display_name||'Member';const txt=document.createElement('span');txt.textContent=' '+c.body;row.append(strong,txt);if(c.author_id===me.id)row.append(action('Delete','ml-3 text-xs text-rose-300',()=>deleteComment(c)));thread.append(row)});card.append(thread);
- const form=document.createElement('form');form.className='mt-3 flex gap-2';const input=document.createElement('input');input.required=true;input.maxLength=1000;input.placeholder='Write a supportive comment';input.className='min-w-0 flex-1 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm';const send=document.createElement('button');send.className='rounded-xl bg-zinc-100 px-4 py-3 text-sm font-black text-zinc-950';send.textContent='Comment';form.append(input,send);form.onsubmit=async e=>{e.preventDefault();const r=await sb.from('social_post_comments').insert({post_id:p.id,author_id:me.id,body:input.value.trim()});if(r.error)return notice(r.error.message,true);await loadPosts();renderPosts()};card.append(form);list.append(card)})
+ const postLikes=likes.filter(x=>x.post_id===p.id),mine=postLikes.some(x=>x.user_id===me.id);const bar=document.createElement('div');bar.className='mt-4 flex items-center gap-4 border-t border-white/10 pt-4';bar.append(action((mine?'♥':'♡')+' '+postLikes.length,mine?'text-rose-300':'text-zinc-300',()=>toggleLike(p,mine)));const count=document.createElement('span');count.className='text-xs text-zinc-500';const visibleComments=comments.filter(x=>x.post_id===p.id&&(!forum||!blocked.some(block=>block.blocked_id===x.author_id)));count.textContent=visibleComments.length+(forum?' replies':' comments');bar.append(count);card.append(bar);
+ const thread=document.createElement('div');thread.className='mt-4 space-y-2';visibleComments.forEach(c=>{const row=document.createElement('div');row.className='rounded-xl bg-zinc-950 p-3 text-sm';const strong=document.createElement('strong');strong.textContent=profiles[c.author_id]?.display_name||'Member';const txt=document.createElement('span');txt.textContent=' '+c.body;row.append(strong,txt);if(c.author_id===me.id)row.append(action('Delete','ml-3 text-xs text-rose-300',()=>deleteComment(c)));thread.append(row)});card.append(thread);
+ const form=document.createElement('form');form.className='mt-3 flex gap-2';const input=document.createElement('input');input.required=true;input.maxLength=1000;input.placeholder=forum?'Write a reply':'Write a supportive comment';input.setAttribute('aria-label',forum?'Reply to '+p.forum_subject:'Comment');input.className='min-w-0 flex-1 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm';const send=document.createElement('button');send.className='rounded-xl bg-zinc-100 px-4 py-3 text-sm font-black text-zinc-950 disabled:opacity-50';send.textContent=forum?'Reply':'Comment';form.append(input,send);
+ form.onsubmit = async event => {
+   event.preventDefault();
+   const body = input.value.trim();
+   if (!body || send.disabled) return;
+   send.disabled = true;
+   try {
+     const result = await sb.from('social_post_comments').insert({post_id:p.id,author_id:me.id,body});
+     if (result.error) throw result.error;
+     input.value = '';
+     await loadPosts(forum);
+     if ((activeTab === 'forum') === forum) renderPosts();
+   } catch (error) {
+     if ((activeTab === 'forum') === forum) notice(error.message, true);
+   } finally {
+     send.disabled = false;
+   }
+ };card.append(form);list.append(card)})
 }
 function action(label,classes,fn){const b=document.createElement('button');b.type='button';b.className='text-xs font-bold '+classes;b.textContent=label;b.onclick=fn;return b}
 $('postForm').onsubmit=async e=>{e.preventDefault();const body=$('postBody').value.trim(),file=$('postMedia').files[0];if(!body&&!file)return notice('Add a message, photo, or video first.',true);if(file&&file.size>104857600)return notice('Media must be 100 MB or smaller.',true);$('postButton').disabled=true;$('postButton').textContent='Posting…';let path=null;try{let type=null;if(file){type=file.type.startsWith('video/')?'video':'image';path=me.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const up=await sb.storage.from('social-media').upload(path,file,{contentType:file.type});if(up.error)throw up.error}const r=await sb.from('social_posts').insert({author_id:me.id,body:body||null,media_path:path,media_type:type,audience:$('postAudience').value});if(r.error)throw r.error;e.target.reset();notice('Posted to your Wall.');await loadPosts();activeTab='wall';switchTab('wall')}catch(err){if(path)await sb.storage.from('social-media').remove([path]);notice(err.message||'Post could not be saved.',true)}finally{$('postButton').disabled=false;$('postButton').textContent='Post to my wall'}};
-async function editPost(p){const body=prompt('Edit your post',p.body||'');if(body===null)return;const audience=prompt('Visibility: private, connections, or public',p.audience);if(audience===null)return;if(!['private','connections','public'].includes(audience))return notice('Use private, connections, or public.',true);const r=await sb.from('social_posts').update({body:body.trim()||null,audience,updated_at:new Date().toISOString()}).eq('id',p.id);if(r.error)return notice(r.error.message,true);await loadPosts();renderPosts()}
-async function deletePost(p){if(!confirm('Delete this post?'))return;const r=await sb.from('social_posts').delete().eq('id',p.id);if(r.error)return notice(r.error.message,true);if(p.media_path)await sb.storage.from('social-media').remove([p.media_path]);await loadPosts();renderPosts()}
+async function changeForumPage(step) {
+  const previousPage = forumPage;
+  forumPage += step;
+  $('forumNewer').disabled = true;
+  $('forumOlder').disabled = true;
+  try {
+    await loadPosts(true);
+    if (activeTab === 'forum') renderPosts();
+  } catch (error) {
+    forumPage = previousPage;
+    if (activeTab === 'forum') {
+      renderPosts();
+      notice('Could not load that page. Try again.', true);
+    }
+  }
+}
+$('forumNewer').onclick = () => changeForumPage(-1);
+$('forumOlder').onclick = () => changeForumPage(1);
+$('forumForm').onsubmit = async event => {
+  event.preventDefault();
+  const subject = $('forumSubject').value.trim();
+  const body = $('forumBody').value.trim();
+  if (!subject || !body) return notice('Enter a subject and an opening message.', true);
+  const button = $('forumSubmit');
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const result = await sb.from('social_posts').insert({
+      author_id: me.id, audience: 'public', forum_subject: subject, body
+    });
+    if (result.error) {
+      if (activeTab === 'forum') notice(result.error.message, true);
+      return;
+    }
+    event.target.reset();
+    forumPage = 0;
+    await loadPosts(true);
+    if (activeTab === 'forum') {
+      renderPosts();
+      notice('Discussion posted.');
+    }
+  } catch (error) {
+    if (activeTab === 'forum') notice('Unable to refresh discussions. Open Forum again to see your topic.', true);
+  } finally {
+    button.disabled = false;
+  }
+};
+async function editPost(p){
+  if (p.forum_subject) {
+    const subject = prompt('Edit the subject', p.forum_subject);
+    if (subject === null) return;
+    const body = prompt('Edit the opening message', p.body);
+    if (body === null) return;
+    if (!subject.trim() || subject.trim().length > 120 || !body.trim() || body.trim().length > 3000) {
+      return notice('Use 1–120 characters for the subject and 1–3,000 for the opening message.', true);
+    }
+    const result = await sb.from('social_posts').update({
+      forum_subject: subject.trim(), body: body.trim(), updated_at: new Date().toISOString()
+    }).eq('id', p.id);
+    if (result.error) return notice(result.error.message, true);
+    await loadPosts(true);
+    if (activeTab === 'forum') renderPosts();
+    return;
+  }
+const body=prompt('Edit your post',p.body||'');if(body===null)return;const audience=prompt('Visibility: private, connections, or public',p.audience);if(audience===null)return;if(!['private','connections','public'].includes(audience))return notice('Use private, connections, or public.',true);const r=await sb.from('social_posts').update({body:body.trim()||null,audience,updated_at:new Date().toISOString()}).eq('id',p.id);if(r.error)return notice(r.error.message,true);await loadPosts();renderPosts()}
+async function deletePost(p){if(!confirm(p.forum_subject?'Delete this topic and its replies?':'Delete this post?'))return;const r=await sb.from('social_posts').delete().eq('id',p.id);if(r.error)return notice(r.error.message,true);if(p.media_path)await sb.storage.from('social-media').remove([p.media_path]);await loadPosts();renderPosts()}
 async function toggleLike(p,mine){const q=mine?sb.from('social_post_likes').delete().eq('post_id',p.id).eq('user_id',me.id):sb.from('social_post_likes').insert({post_id:p.id,user_id:me.id});const r=await q;if(r.error)return notice(r.error.message,true);await loadPosts();renderPosts()}
 async function deleteComment(c){const r=await sb.from('social_post_comments').delete().eq('id',c.id);if(r.error)return notice(r.error.message,true);await loadPosts();renderPosts()}
 async function reportPost(p){const reason=prompt('Briefly tell us why you are reporting this post.');if(!reason)return;const r=await sb.from('social_reports').insert({reporter_id:me.id,post_id:p.id,reason:reason.trim()});notice(r.error?(r.error.code==='23505'?'You already reported this post.':r.error.message):'Report received.',!!r.error)}
-async function blockMember(id){if(!confirm('Block this member? Their posts will disappear from your feed.'))return;const r=await sb.from('social_blocks').insert({blocker_id:me.id,blocked_id:id});if(r.error&&r.error.code!=='23505')return notice(r.error.message,true);await loadPosts();renderPosts()}
+async function blockMember(id){if(!confirm('Block this member? Their posts will disappear from your feed.'))return;const r=await sb.from('social_blocks').insert({blocker_id:me.id,blocked_id:id});if(r.error&&r.error.code!=='23505')return notice(r.error.message,true);await loadConnections();await loadPosts();renderPosts()}
 function renderConnections(){const box=$('connectionRequests');if(!me)return;box.replaceChildren();const pending=connections.filter(x=>x.status==='pending');if(!pending.length)box.innerHTML='<p class="rounded-xl border border-dashed border-zinc-700 p-4 text-sm text-zinc-500">No pending connection requests.</p>';pending.forEach(c=>{const incoming=c.addressee_id===me.id,other=incoming?c.requester_id:c.addressee_id,row=document.createElement('div');row.className='flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-950 p-4';const t=document.createElement('p');t.className='text-sm';t.textContent=(profiles[other]?.display_name||'ForgeFit member')+(incoming?' wants to connect.':' · Request sent');row.append(t);if(incoming){const a=document.createElement('div');a.className='flex gap-3';a.append(action('Approve','text-emerald-300',()=>respondConnection(c,'approved')),action('Decline','text-rose-300',()=>respondConnection(c,'declined')));row.append(a)}box.append(row)})}
 async function respondConnection(c,status){const r=await sb.from('social_connections').update({status,updated_at:new Date().toISOString()}).eq('id',c.id);if(r.error)return notice(r.error.message,true);await loadConnections();await loadPosts();renderPosts()}
 $('memberSearch').oninput=async e=>{const q=e.target.value.trim();const box=$('memberResults');box.replaceChildren();if(q.length<2){box.innerHTML='<p class="text-sm text-zinc-500">Type at least two characters.</p>';return}const r=await sb.from('profiles').select('id,display_name').ilike('display_name','%'+q+'%').neq('id',me.id).limit(12);if(r.error){box.innerHTML='<p class="text-sm text-rose-300">'+r.error.message+'</p>';return}(r.data||[]).forEach(p=>{profiles[p.id]=p;const existing=connections.find(x=>[x.requester_id,x.addressee_id].includes(me.id)&&[x.requester_id,x.addressee_id].includes(p.id)),row=document.createElement('div');row.className='flex items-center justify-between rounded-xl border border-white/10 bg-zinc-950 p-4';const n=document.createElement('strong');n.className='text-sm';n.textContent=p.display_name||'ForgeFit member';row.append(n);if(existing){const s=document.createElement('span');s.className='text-xs text-zinc-500';s.textContent=existing.status;row.append(s)}else row.append(action('Connect','text-violet-300',()=>requestConnection(p.id)));box.append(row)})};
