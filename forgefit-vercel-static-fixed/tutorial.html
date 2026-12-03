@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ForgeFit Tutorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-zinc-950 text-white">
+  <header class="border-b border-white/10">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <a href="/" class="flex items-center gap-3" aria-label="ForgeFit home">
+        <img src="/assets/forgefit-logo.png" alt="" class="h-9">
+        <span class="text-xl font-black">ForgeFit</span>
+      </a>
+      <a href="/auth" class="text-sm font-bold text-amber-300 hover:underline">Sign in</a>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+    <h1 class="text-4xl font-black tracking-tight sm:text-5xl">ForgeFit tutorial</h1>
+    <nav aria-label="Tutorial sections" class="mt-5 flex flex-wrap gap-3">
+      <a href="#client" class="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold hover:border-amber-400">For clients</a>
+      <a href="#professional" class="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold hover:border-amber-400">For professionals</a>
+    </nav>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <section id="client" tabindex="-1" class="rounded-2xl border border-white/10 bg-zinc-900 p-6">
+        <h2 class="text-2xl font-black text-amber-300">For clients</h2>
+        <ol class="mt-5 list-decimal space-y-4 pl-5 text-zinc-300">
+          <li><strong class="text-white">Set up your profile.</strong> Open <strong>Profile</strong> and add your goals and preferences.</li>
+          <li><strong class="text-white">Find a professional.</strong> Use <a class="text-amber-300 underline" href="/find-professional">Find professionals</a> to browse profiles and request services. Review the professional’s service terms before accepting.</li>
+          <li><strong class="text-white">Check your sessions and workouts.</strong> Open <strong>Sessions</strong> to check your schedule and <strong>Programs</strong> to see assigned workouts.</li>
+          <li><strong class="text-white">Track your progress.</strong> Use <strong>Progress</strong> to log results and <strong>Nutrition</strong> to review meal plans.</li>
+        </ol>
+        <a href="/dashboard" class="mt-6 inline-flex rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-zinc-950 hover:bg-amber-300">Open client dashboard</a>
+      </section>
+      <section id="professional" tabindex="-1" class="rounded-2xl border border-white/10 bg-zinc-900 p-6">
+        <h2 class="text-2xl font-black text-amber-300">For professionals</h2>
+        <ol class="mt-5 list-decimal space-y-4 pl-5 text-zinc-300">
+          <li><strong class="text-white">Set up your professional profile.</strong> Open <strong>Profile</strong> to add your services, specialties, and credentials.</li>
+          <li><strong class="text-white">Review client requests.</strong> Open <strong>Alerts</strong> to check for incoming requests and send your service terms for clients to review.</li>
+          <li><strong class="text-white">Schedule sessions.</strong> Use <strong>Calendar</strong> to check your schedule and manage sessions.</li>
+          <li><strong class="text-white">Build programs for clients.</strong> Use <strong>Programs</strong> to build programs and <strong>Clients</strong> to open a client’s workspace.</li>
+        </ol>
+        <a href="/professional-dashboard" class="mt-6 inline-flex rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-zinc-950 hover:bg-amber-300">Open professional dashboard</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
