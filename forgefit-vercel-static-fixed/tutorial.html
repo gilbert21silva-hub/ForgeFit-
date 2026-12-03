@@ -7,7 +7,14 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <style>body{font-family:Inter,system-ui,sans-serif}</style>
+  <style>
+    body{font-family:Inter,system-ui,sans-serif}
+    .guide-example{display:none}
+    .guide-topic button[aria-expanded="true"] + .guide-example{display:block}
+    @media (hover:hover) and (pointer:fine){
+      .guide-topic:hover .guide-example{display:block}
+    }
+  </style>
 </head>
 <body class="bg-zinc-950 text-white">
   <header class="border-b border-white/10">
@@ -20,33 +27,484 @@
     </div>
   </header>
   <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
-    <h1 class="text-4xl font-black tracking-tight sm:text-5xl">ForgeFit tutorial</h1>
-    <nav aria-label="Tutorial sections" class="mt-5 flex flex-wrap gap-3">
+    <h1 class="text-4xl font-black tracking-tight sm:text-5xl">ForgeFit account tutorial</h1>
+    <p class="mt-3 text-zinc-300">Open a tab below, then hover over or select a section to see what it does and get an example.</p>
+    <nav aria-label="Account tutorials" class="mt-5 flex flex-wrap gap-3">
       <a href="#client" class="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold hover:border-amber-400">For clients</a>
       <a href="#professional" class="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold hover:border-amber-400">For professionals</a>
     </nav>
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
-      <section id="client" tabindex="-1" class="rounded-2xl border border-white/10 bg-zinc-900 p-6">
-        <h2 class="text-2xl font-black text-amber-300">For clients</h2>
-        <ol class="mt-5 list-decimal space-y-4 pl-5 text-zinc-300">
-          <li><strong class="text-white">Set up your profile.</strong> Open <strong>Profile</strong> and add your goals and preferences.</li>
-          <li><strong class="text-white">Find a professional.</strong> Use <a class="text-amber-300 underline" href="/find-professional">Find professionals</a> to browse profiles and request services. Review the professional’s service terms before accepting.</li>
-          <li><strong class="text-white">Check your sessions and workouts.</strong> Open <strong>Sessions</strong> to check your schedule and <strong>Programs</strong> to see assigned workouts.</li>
-          <li><strong class="text-white">Track your progress.</strong> Use <strong>Progress</strong> to log results and <strong>Nutrition</strong> to review meal plans.</li>
-        </ol>
-        <a href="/dashboard" class="mt-6 inline-flex rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-zinc-950 hover:bg-amber-300">Open client dashboard</a>
-      </section>
-      <section id="professional" tabindex="-1" class="rounded-2xl border border-white/10 bg-zinc-900 p-6">
-        <h2 class="text-2xl font-black text-amber-300">For professionals</h2>
-        <ol class="mt-5 list-decimal space-y-4 pl-5 text-zinc-300">
-          <li><strong class="text-white">Set up your professional profile.</strong> Open <strong>Profile</strong> to add your services, specialties, and credentials.</li>
-          <li><strong class="text-white">Review client requests.</strong> Open <strong>Alerts</strong> to check for incoming requests and send your service terms for clients to review.</li>
-          <li><strong class="text-white">Schedule sessions.</strong> Use <strong>Calendar</strong> to check your schedule and manage sessions.</li>
-          <li><strong class="text-white">Build programs for clients.</strong> Use <strong>Programs</strong> to build programs and <strong>Clients</strong> to open a client’s workspace.</li>
-        </ol>
-        <a href="/professional-dashboard" class="mt-6 inline-flex rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-zinc-950 hover:bg-amber-300">Open professional dashboard</a>
-      </section>
-    </div>
+    <section id="client" tabindex="-1" class="mt-10 scroll-mt-6" aria-labelledby="client-title">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="client-title" class="text-2xl font-black">Client account</h2>
+        <a href="/dashboard" class="text-sm font-bold text-amber-300 hover:underline">Open client dashboard</a>
+      </div>
+      <div class="grid items-start gap-3 sm:grid-cols-2">
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" open>
+          <summary class="cursor-pointer font-bold text-amber-300">Overview</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-1-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Upcoming sessions</button>
+              <div id="client-1-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>See confirmed appointments at a glance.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check when your next training session starts.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-1-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Requests &amp; payments</button>
+              <div id="client-1-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review requests and billing activity that needs your attention.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check whether a coaching request is still pending.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-1-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Current professionals</button>
+              <div id="client-1-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>See the professionals connected to your account.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Find the coach you’re currently working with.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Profile</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-2-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Goals and preferences</button>
+              <div id="client-2-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Describe your goals and the support you want.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Choose strength training and list your preference for virtual sessions.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-2-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Your account</button>
+              <div id="client-2-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review the details attached to your account.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check which email address you use to sign in.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-2-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Find your professional</button>
+              <div id="client-2-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Open the professional directory and browse profiles.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Look for a coach who offers online strength coaching.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Professionals</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-3-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Connected professionals</button>
+              <div id="client-3-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Find professionals you already work with and access their profiles.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Open your trainer’s profile to review their services.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Sessions</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-4-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Availability calendar</button>
+              <div id="client-4-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Check openings and request an appointment.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Ask for a 45-minute session on Tuesday afternoon.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-4-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Requests and sessions</button>
+              <div id="client-4-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review pending, proposed, and approved times.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check a coach’s proposed change before responding.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Programs</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-5-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Assigned workout programs</button>
+              <div id="client-5-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>See plans your professional assigned.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Open your four-week strength program.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-5-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Daily and weekly plans</button>
+              <div id="client-5-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>See what to do on a specific training day.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check the exercises assigned for Monday.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-5-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Shared attachments</button>
+              <div id="client-5-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Open files a professional shared with you.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Review a warm-up PDF before training.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Payments</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-6-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Billing and payment history</button>
+              <div id="client-6-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>See charges and payments your professional recorded.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check how much remains after a $50 installment.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Nutrition</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-7-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Daily targets and meal plan</button>
+              <div id="client-7-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review nutrition targets and meals planned for you.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check your protein goal and the meals in your plan.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-7-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Log food and activity</button>
+              <div id="client-7-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Record what you ate and activity you completed.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Log lunch and a 30-minute walk.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-7-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Trends and history</button>
+              <div id="client-7-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review previous entries and how your totals change.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Compare this week’s food entries with last week’s.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Progress</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-8-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Measurements</button>
+              <div id="client-8-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Record fitness measurements and choose what to share.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Save a weigh-in and share it with your coach when you’re ready.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-8-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Progress chart and history</button>
+              <div id="client-8-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review changes over time and see past entries.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Compare your current measurement with your first one.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Media</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-9-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Progress photos and videos</button>
+              <div id="client-9-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Upload visual records of your training or progress.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Save a private squat video to track your form.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-9-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Private media library</button>
+              <div id="client-9-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review the photos and videos you’ve saved.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Find the progress photo you uploaded last month.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Messages</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-10-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Private conversations</button>
+              <div id="client-10-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Talk with a connected professional after accepting their service terms.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Ask your coach how to modify an exercise.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Gym Culture</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-11-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Gym Culture</button>
+              <div id="client-11-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Explore the gym community and participate where available.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Browse a gym’s activity before joining a conversation.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Community Feed</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="client-12-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Community Feed</button>
+              <div id="client-12-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Browse posts shared in the ForgeFit community.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Find a training update or follow a discussion.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </section>
+    <section id="professional" tabindex="-1" class="mt-10 scroll-mt-6" aria-labelledby="professional-title">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="professional-title" class="text-2xl font-black">Professional account</h2>
+        <a href="/professional-dashboard" class="text-sm font-bold text-amber-300 hover:underline">Open professional dashboard</a>
+      </div>
+      <div class="grid items-start gap-3 sm:grid-cols-2">
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" open>
+          <summary class="cursor-pointer font-bold text-amber-300">Overview</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-1-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Session requests</button>
+              <div id="professional-1-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review incoming requests and take the next step.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Open a new request and propose an available time.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-1-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Activity summary</button>
+              <div id="professional-1-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>See upcoming appointments and pending work.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check how many sessions are already approved.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Sport Coaching</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-2-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Athlete coaching entries</button>
+              <div id="professional-2-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Record details for sport-specific coaching.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Log a basketball skills session and the drills you covered.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-2-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Athlete coaching history</button>
+              <div id="professional-2-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review what you previously recorded.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Look up last week’s sprint work before planning the next session.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Nutrition</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-3-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Meal plans and targets</button>
+              <div id="professional-3-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Create a client meal plan and set nutrition targets.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Build a sample training-day meal plan with a protein target.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-3-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Food and activity entries</button>
+              <div id="professional-3-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Record or review a client’s food and activity.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Add a lunch entry or review a recorded workout.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-3-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Progress and trends</button>
+              <div id="professional-3-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review daily, weekly, and monthly nutrition activity.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Compare the client’s logged intake across two weeks.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Clients</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-4-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Active client workspace</button>
+              <div id="professional-4-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Open a connected client’s workspace to manage their work.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Select a client to review notes, files, or shared progress.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Business</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-5-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Ledger totals</button>
+              <div id="professional-5-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review billed, collected, outstanding, and expense totals for the selected period.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Choose This month to check outstanding balances.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-5-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Annual earnings</button>
+              <div id="professional-5-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Compare calendar-year receipts, expenses, and estimated profit.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Review last year’s results or see which year a January payment counted toward.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-5-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Client charges and payments</button>
+              <div id="professional-5-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Record charges, plans, and payments received.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Bill $300 for a package and record a $100 installment.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-5-4" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Expenses</button>
+              <div id="professional-5-4" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Record and review costs by date.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Log a $40 equipment purchase.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Calendar</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-6-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Availability and blocked dates</button>
+              <div id="professional-6-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Set bookable hours and block time you’re unavailable.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Offer Tuesday mornings and block a vacation week.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-6-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Upcoming approved sessions</button>
+              <div id="professional-6-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Review appointments already confirmed.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Check the start time of tomorrow’s session.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Programs</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-7-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Workout programs and assignments</button>
+              <div id="professional-7-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Build a plan and assign it to a client.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Create a four-week strength plan and assign it to a new client.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-7-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Quick workouts</button>
+              <div id="professional-7-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Create a short workout for your own schedule.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Save a one-day mobility session for Friday.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Media Gallery</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-8-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Upload and organize media</button>
+              <div id="professional-8-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Add training photos or videos and group them into albums.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Put a deadlift demonstration in your workout library.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-8-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Media library</button>
+              <div id="professional-8-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Manage existing items and their visibility.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Review which demonstration videos are published.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Messages</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-9-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Client conversations</button>
+              <div id="professional-9-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Message a connected client after they accept the service terms.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Send a reminder about what to bring to their next session.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Profile</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-10-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Public profile</button>
+              <div id="professional-10-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Manage the services, specialties, and details prospects can see.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Add virtual coaching to the services you offer.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-10-2" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Credentials</button>
+              <div id="professional-10-2" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>List relevant certifications and qualifications.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Add a current personal training certification.</p>
+              </div>
+            </li>
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-10-3" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Private links</button>
+              <div id="professional-10-3" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Share links with clients after service terms are accepted.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Give an active client access to your onboarding questionnaire.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Gym Culture</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-11-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Gym Culture</button>
+              <div id="professional-11-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Explore the gym community and participate where available.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Browse a gym’s activity before joining a conversation.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="rounded-2xl border border-white/10 bg-zinc-900 p-4" >
+          <summary class="cursor-pointer font-bold text-amber-300">Community Feed</summary>
+          <ul class="mt-3 space-y-2">
+            <li class="guide-topic rounded-lg bg-zinc-950">
+              <button type="button" aria-expanded="false" aria-controls="professional-12-1" class="w-full rounded-lg p-3 text-left text-sm font-bold hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">Community Feed</button>
+              <div id="professional-12-1" class="guide-example px-3 pb-3 text-sm leading-relaxed text-zinc-300">
+                <p>Browse posts shared in the ForgeFit community.</p>
+                <p class="mt-1"><strong class="text-white">Example</strong> — Find a training update or follow a discussion.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </section>
   </main>
+  <script>
+    document.querySelectorAll('.guide-topic button').forEach(button => {
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+      });
+    });
+  </script>
 </body>
 </html>
