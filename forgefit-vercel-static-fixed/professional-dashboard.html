@@ -448,10 +448,13 @@ byId('profilePhotoForm').onsubmit=async e=>{e.preventDefault();const file=byId('
 
 let proMessageConnections=[],unreadProMessages=[],openProMessageConnection=null,proMessageProfiles={};
 function proMessageNotice(text,type='success'){const el=byId('proMessageStatus');el.textContent=text;el.className='rounded-xl border px-4 py-3 text-sm '+(type==='error'?'border-rose-400/20 text-rose-300':'border-emerald-400/20 text-emerald-300')}
-async function loadProMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))proMessageNotice(result.error.message,'error');return}proMessageConnections=result.data||[];const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadProMessages=unreadResult.data||[];const ids=[...new Set(proMessageConnections.map(row=>row.client_id).filter(Boolean))];if(ids.length){const [profiles, activeClientNames] = await Promise.all([
+async function loadProMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))proMessageNotice(result.error.message,'error');return}proMessageConnections=result.data||[];const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadProMessages=unreadResult.data||[];const ids = [...new Set([
+  ...proMessageConnections.filter(row => row.professional_id === currentUser.id).map(row => row.client_id),
+  ...requests.map(row => row.client_id)
+].filter(Boolean))];if(ids.length){const [profiles, requestClientNames] = await Promise.all([
   client.from('profiles').select('id,display_name').in('id',ids),
-  client.rpc('get_active_service_client_names', { client_ids: ids })
-]);for (const profile of [...(profiles.data || []), ...(activeClientNames.data || [])]) {
+  client.rpc('get_professional_request_client_names', { client_ids: ids })
+]);for (const profile of [...(profiles.data || []), ...(requestClientNames.data || [])]) {
   const name = profile.display_name?.trim();
   if (name) proMessageProfiles[profile.id] = name;
 }}renderProMessageConnections();renderClients();renderNotifications()}
