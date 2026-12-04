@@ -37,6 +37,7 @@
     </section>
   </main>
   <script>
+    const LEGAL_VERSION = '2026-09-04-beta';
     const client=window.forgefitSupabase;
     let mode='signin',role=new URLSearchParams(location.search).get('role')==='professional'?'professional':'client';
     const byId=id=>document.getElementById(id);
