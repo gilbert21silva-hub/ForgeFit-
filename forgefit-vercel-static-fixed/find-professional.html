@@ -1,12 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find a Professional — ForgeFit</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>body{font-family:Inter,system-ui,sans-serif}.choice:has(input:checked){border-color:#a78bfa;background:#a78bfa18;color:#ddd6fe}</style></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find a Professional — ForgeFit</title><script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>body{font-family:Inter,system-ui,sans-serif}.choice:has(input:checked){border-color:#a78bfa;background:#a78bfa18;color:#ddd6fe}@media(max-width:639px){#professionalSearchForm :is(input[type=search],input[inputmode=numeric],select){min-width:0;font-size:16px}#professionalSearchForm fieldset{min-width:0}#advancedTrainerFilters:not([open]) + div #searchButton{display:none}}</style></head>
 <body class="min-h-screen bg-zinc-950 text-white"><header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/90 backdrop-blur-xl"><div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6"><a href="/" class="flex items-center gap-3"><img src="/assets/forgefit-logo.png" alt="" class="h-9"><span class="text-xl font-black">ForgeFit</span></a><a href="/dashboard?tab=professionals" class="rounded-xl border border-zinc-700 px-4 py-2 text-sm font-bold">Client dashboard</a></div></header>
 <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6"><p class="text-sm font-bold uppercase tracking-[.2em] text-violet-400">Professional discovery</p><h1 class="mt-2 text-4xl font-black sm:text-5xl">Find the right professional.</h1><p class="mt-3 max-w-3xl leading-7 text-zinc-400">Every filter is optional. Select as many goals and specialties as you want, then narrow by format or distance.</p>
 <form id="professionalSearchForm" class="mt-7 rounded-3xl border border-white/10 bg-zinc-900/70 p-5"><div class="flex flex-col gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-center sm:justify-between"><div><p class="font-black">Profile-based suggestions</p><p id="suggestionHelp" class="mt-1 text-xs text-zinc-500">Off — results use only the filters you choose.</p></div><label class="flex cursor-pointer items-center gap-3 rounded-xl border border-zinc-700 px-4 py-3 text-sm font-bold"><input id="suggestions" type="checkbox" class="h-5 w-5 accent-violet-400"> Use my profile</label></div>
 <div class="mt-5 grid gap-4 lg:grid-cols-2"><label class="text-xs font-bold text-zinc-400">Name, service, or keyword<input id="search" type="search" placeholder="Name, CrossFit, strength, nutrition…" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white"></label><label class="text-xs font-bold text-zinc-400">Training format<select id="format" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white"><option value="">Any format</option><option value="virtual">Virtual</option><option value="in_person">In person</option><option value="hybrid">Hybrid</option></select></label></div>
+<div class="mt-4 sm:hidden"><button type="submit" id="quickSearchButton" disabled class="min-h-11 w-full rounded-xl bg-violet-400 px-6 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">Search</button></div>
+<details id="advancedTrainerFilters" open class="mt-5">
+<summary class="cursor-pointer py-2 text-sm font-bold text-violet-300">More filters</summary>
 <div class="mt-4 grid gap-4 lg:grid-cols-2"><fieldset class="rounded-2xl border border-zinc-700 p-4"><legend class="px-2 text-sm font-black">Goals <span class="font-normal text-zinc-500">(choose any)</span></legend><div id="goalChoices" class="grid gap-2 sm:grid-cols-2"></div></fieldset><fieldset class="rounded-2xl border border-zinc-700 p-4"><legend class="px-2 text-sm font-black">Specialties <span class="font-normal text-zinc-500">(choose any)</span></legend><div id="specialtyChoices" class="grid gap-2 sm:grid-cols-2"></div></fieldset><fieldset class="rounded-2xl border border-zinc-700 p-4 lg:col-span-2"><legend class="px-2 text-sm font-black">Sports <span class="font-normal text-zinc-500">(choose any)</span></legend><div id="sportChoices" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"></div></fieldset></div>
 <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><label class="text-xs font-bold text-zinc-400">ZIP code <span class="font-normal">(optional)</span><input id="zip" inputmode="numeric" maxlength="10" placeholder="78401" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white"></label><label class="text-xs font-bold text-zinc-400">Search radius<select id="radius" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white"><option value="5">5 miles</option><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option><option value="250">250 miles</option></select></label><label class="text-xs font-bold text-zinc-400">Sort results<select id="sort" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white"><option value="match">Best match</option><option value="distance">Nearest</option><option value="experience">Most experience</option><option value="name">Name</option></select></label></div>
-<p id="zipStatus" class="mt-3 text-xs text-zinc-500">Enter a ZIP code to activate distance filtering.</p><div class="mt-5 flex justify-end gap-3"><button type="button" id="resetButton" class="rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold">Clear filters</button><button type="submit" id="searchButton" disabled class="rounded-xl bg-violet-400 px-6 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">Search</button></div></form>
-<div class="mt-7 flex items-center justify-between"><h2 class="text-xl font-black">Professionals</h2><span id="resultCount" role="status" class="text-xs text-zinc-400">Select Search to see profiles.</span></div><div id="professionalGrid" class="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div><p id="status" class="hidden mt-5 rounded-xl border border-rose-400/20 bg-rose-400/5 p-4 text-sm text-rose-300"></p></main>
+<p id="zipStatus" class="mt-3 text-xs text-zinc-500">Enter a ZIP code to activate distance filtering.</p></details><div class="mt-5 flex flex-wrap justify-end gap-3"><button type="button" id="resetButton" class="rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold">Clear filters</button><button type="submit" id="searchButton" disabled class="rounded-xl bg-violet-400 px-6 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">Search</button></div></form>
+<div id="trainerResults" class="mt-7 flex scroll-mt-20 flex-wrap items-center justify-between gap-2"><h2 class="text-xl font-black">Professionals</h2><span id="resultCount" role="status" class="text-xs text-zinc-400">Select Search to see profiles.</span></div><div id="professionalGrid" class="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div><p id="status" class="hidden mt-5 rounded-xl border border-rose-400/20 bg-rose-400/5 p-4 text-sm text-rose-300"></p></main>
 <script>
 const client=window.forgefitSupabase,byId=id=>document.getElementById(id);
 const goals=['Build strength','Improve mobility','Pilates','Yoga','HIIT','Weight management','Sports performance','CrossFit','Military preparation','Health and accountability','Professional bodybuilding competition','Figure competition','IFBB show preparation'];
@@ -60,7 +63,7 @@ async function initializeSearch() {
   }
   searchSession = session;
   const params=new URLSearchParams(location.search);for(const v of (params.get('goals')||'').split(',').filter(Boolean)){const x=document.querySelector('[data-filter="goal"][value="'+CSS.escape(v)+'"]');if(x)x.checked=true}for(const v of (params.get('specialties')||'').split(',').filter(Boolean)){const x=document.querySelector('[data-filter="specialty"][value="'+CSS.escape(v)+'"]');if(x)x.checked=true}for(const v of (params.get('sports')||'').split(',').filter(Boolean)){const x=document.querySelector('[data-filter="sport"][value="'+CSS.escape(v)+'"]');if(x)x.checked=true}byId('format').value=params.get('format')||'';byId('zip').value=params.get('zip')||'';byId('radius').value=params.get('radius')||'25';byId('suggestions').checked=params.get('suggestions')==='1';byId('suggestionHelp').textContent=byId('suggestions').checked?'On — saved goals and preferences improve ranking without changing your filters.':'Off — results use only the filters you choose.';
-  byId('searchButton').disabled = false;
+  for (const button of searchButtons) button.disabled = false;
 }
 function resetDisplayedResults() {
   searchRevision++;
@@ -72,6 +75,9 @@ function resetDisplayedResults() {
 }
 
 const searchForm = byId('professionalSearchForm');
+const searchButtons = [byId('searchButton'), byId('quickSearchButton')];
+const narrowTrainerSearch = window.matchMedia('(max-width: 639px)');
+byId('advancedTrainerFilters').open = !narrowTrainerSearch.matches;
 searchForm.addEventListener('input', event => {
   if (event.target.id === 'suggestions') {
     byId('suggestionHelp').textContent = event.target.checked
@@ -87,7 +93,7 @@ searchForm.onsubmit = async event => {
   if (!searchSession || button.disabled) return;
   resetDisplayedResults();
   const revision = searchRevision;
-  button.disabled = true;
+  for (const searchButton of searchButtons) searchButton.disabled = true;
   byId('resultCount').textContent = 'Searching…';
   syncUrl();
   try {
@@ -100,14 +106,17 @@ searchForm.onsubmit = async event => {
       throw error;
     });
     await directoryPromise;
-    if (revision === searchRevision) render();
+    if (revision === searchRevision) {
+      render();
+      if (narrowTrainerSearch.matches) byId('trainerResults').scrollIntoView({ block: 'start' });
+    }
   } catch (error) {
     if (revision === searchRevision) {
       byId('resultCount').textContent = 'Search unavailable.';
       showSearchError(error);
     }
   } finally {
-    button.disabled = false;
+    for (const searchButton of searchButtons) searchButton.disabled = false;
   }
 };
 
