@@ -13,8 +13,24 @@
 <header class="border-b border-white/10 bg-zinc-950/90"><div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4"><a href="/" class="flex items-center gap-3"><img src="/assets/forgefit-logo.png" alt="" class="h-9"><span class="text-xl font-black">ForgeFit</span></a><a href="/professional-dashboard?tab=clients" class="rounded-xl border border-white/10 px-4 py-2 text-sm font-bold">← Back to clients</a></div></header>
 <main id="loading" class="mx-auto max-w-6xl px-4 py-16 text-center text-zinc-400">Loading client page…</main>
 <main id="page" class="mx-auto hidden max-w-6xl px-4 py-8">
-  <section class="rounded-3xl border border-emerald-400/20 bg-zinc-900/70 p-6 sm:p-8"><p class="text-xs font-black uppercase tracking-[.18em] text-emerald-300">Professional client page</p><h1 id="clientName" class="mt-2 text-3xl font-black"></h1><p id="clientGoals" class="mt-3 text-zinc-400"></p><div class="mt-6 flex flex-wrap gap-3"><a id="nutritionLink" class="rounded-xl bg-emerald-400 px-4 py-3 text-sm font-black text-zinc-950">Open nutrition</a><a id="programLink" class="rounded-xl bg-fuchsia-400 px-4 py-3 text-sm font-black text-zinc-950">Build programs</a><a href="/professional-dashboard?tab=messages" class="rounded-xl bg-sky-400 px-4 py-3 text-sm font-black text-zinc-950">Open messages</a></div></section>
+  <section class="rounded-3xl border border-emerald-400/20 bg-zinc-900/70 p-6 sm:p-8"><p class="text-xs font-black uppercase tracking-[.18em] text-emerald-300">Professional client page</p><h1 id="clientName" class="mt-2 text-3xl font-black"></h1><p id="clientGoals" class="mt-3 text-zinc-400"></p><div class="mt-6 flex flex-wrap gap-3"><a id="nutritionLink" class="rounded-xl bg-emerald-400 px-4 py-3 text-sm font-black text-zinc-950">Open nutrition</a><a id="programLink" class="rounded-xl bg-fuchsia-400 px-4 py-3 text-sm font-black text-zinc-950">Build programs</a><a id="jumpToClientMessages" href="#clientMessages" class="rounded-xl bg-sky-400 px-4 py-3 text-sm font-black text-zinc-950">Message client</a></div></section>
   <section class="mt-6 grid gap-4 md:grid-cols-4"><article class="rounded-2xl bg-zinc-900 p-5"><p class="text-xs text-zinc-500">Relationship</p><p id="relationship" class="mt-2 text-lg font-black">—</p></article><article class="rounded-2xl bg-zinc-900 p-5"><p class="text-xs text-zinc-500">Sessions</p><p id="sessionCount" class="mt-2 text-2xl font-black">0</p></article><article class="rounded-2xl bg-zinc-900 p-5"><p class="text-xs text-zinc-500">Programs</p><p id="programCount" class="mt-2 text-2xl font-black">0</p></article><article class="rounded-2xl bg-zinc-900 p-5"><p class="text-xs text-zinc-500">Personal workouts</p><p id="quickCount" class="mt-2 text-2xl font-black">0</p></article></section>
+  <details id="clientMessages" class="mt-6 scroll-mt-6 rounded-3xl border border-sky-400/20 bg-zinc-900/70 p-6 sm:p-8">
+    <summary class="cursor-pointer text-xl font-black">Direct messages</summary>
+    <div class="mt-4">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-sm font-bold text-zinc-300">Recent messages</h2>
+        <button id="refreshClientMessages" type="button" class="rounded-lg border border-zinc-700 px-3 py-2 text-xs font-bold text-sky-300 disabled:opacity-50">Refresh</button>
+      </div>
+      <div id="clientConversation" aria-label="Conversation history" tabindex="0" class="mt-3 max-h-80 space-y-2 overflow-y-auto rounded-xl bg-zinc-950 p-4"></div>
+      <p id="clientMessageFeedback" role="status" class="mt-3 text-sm text-zinc-300"></p>
+      <form id="sendClientMessageForm" class="mt-4 hidden space-y-3">
+        <label class="block text-sm font-bold" for="clientMessageBody">Message</label>
+        <textarea id="clientMessageBody" required maxlength="4000" rows="3" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm"></textarea>
+        <button id="sendClientMessage" class="rounded-xl bg-sky-400 px-4 py-2 text-sm font-black text-zinc-950 disabled:opacity-50">Send message</button>
+      </form>
+    </div>
+  </details>
   <section class="mt-6 rounded-3xl border border-amber-400/20 bg-zinc-900/70 p-6 sm:p-8"><div><p class="text-xs font-black uppercase tracking-[.18em] text-amber-300">Manage this client</p><h2 class="mt-2 text-2xl font-black">Create entries and send updates.</h2><p class="mt-2 text-sm text-zinc-400">The dashboard overview stays brief. Detailed work belongs here.</p></div><div class="mt-6 grid gap-5 lg:grid-cols-2">
 <form id="clientSessionForm" class="rounded-2xl bg-zinc-950 p-5"><h3 class="font-black">Propose a session</h3><div class="mt-3 grid gap-2"><input id="clientSessionStart" required type="datetime-local" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><input id="clientSessionType" required maxlength="120" placeholder="Session type" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><div class="grid grid-cols-2 gap-2"><select id="clientSessionFormat" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><option value="virtual">Virtual</option><option value="in_person">In person</option></select><select id="clientSessionDuration" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option></select></div><button class="rounded-lg bg-sky-400 px-4 py-2 font-black text-zinc-950">Send proposal</button></div></form>
 <form id="clientMeasurementForm" class="rounded-2xl bg-zinc-950 p-5"><h3 class="font-black">Record measurements</h3><div class="mt-3 grid gap-2"><div class="grid grid-cols-2 gap-2"><input id="measureDate" required type="date" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><select id="measureUnits" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><option value="imperial">lb / in</option><option value="metric">kg / cm</option></select></div><div class="grid grid-cols-2 gap-2"><input id="measureHeight" type="number" min="1" step=".1" placeholder="Height" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><input id="measureWeight" type="number" min="1" step=".1" placeholder="Weight" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><input id="measureWaist" type="number" min="1" step=".1" placeholder="Waist" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"><input id="measureBodyFat" type="number" min="1" max="75" step=".1" placeholder="Body fat %" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"></div><textarea id="measureNotes" maxlength="2000" rows="2" placeholder="Optional measurement notes" class="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2"></textarea><button class="rounded-lg bg-emerald-400 px-4 py-2 font-black text-zinc-950">Save measurements</button></div></form>
@@ -39,7 +55,7 @@ const sessionBox=$('sessions');(sessions.data||[]).slice(0,8).forEach(x=>{const 
 const measurementBox=$('measurements');(measurements.data||[]).slice(0,5).forEach(x=>{const row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4 text-sm';const imperial=x.unit_system==='imperial',weight=x.weight_kg?(imperial?(Number(x.weight_kg)/0.45359237).toFixed(1)+' lb':Number(x.weight_kg).toFixed(1)+' kg'):'Weight —';row.textContent=new Date(x.measured_at+'T12:00:00').toLocaleDateString()+' · '+weight+(x.body_fat_percentage?' · '+Number(x.body_fat_percentage).toFixed(1)+'% body fat':'');measurementBox.append(row)});empty(measurementBox,'No measurements available.');
 const programIds=(assignments.data||[]).map(x=>x.program_id);let programMap={};if(programIds.length){const result=await db.from('workout_programs').select('id,title,duration_weeks').in('id',programIds);(result.data||[]).forEach(x=>programMap[x.id]=x)}const programBox=$('programs');(assignments.data||[]).forEach(x=>{const program=programMap[x.program_id],row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4';row.innerHTML='<p class="font-bold"></p><p class="mt-1 text-xs text-zinc-500"></p>';row.firstChild.textContent=program?.title||'Workout program';row.lastChild.textContent=x.status+' · starts '+new Date(x.start_date+'T00:00:00').toLocaleDateString()+(program?' · '+program.duration_weeks+' weeks':'');programBox.append(row)});empty(programBox,'No programs assigned.');
 const quickBox=$('quickWorkouts');(quick.data||[]).forEach(x=>{const row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4';const title=document.createElement('p');title.className='font-bold';title.textContent=x.title;const meta=document.createElement('p');meta.className='mt-1 text-xs text-sky-300';meta.textContent=x.cadence+' · '+new Date(x.scheduled_for+'T00:00:00').toLocaleDateString();const details=document.createElement('p');details.className='mt-2 whitespace-pre-wrap text-sm text-zinc-400';details.textContent=x.details;row.append(title,meta,details);quickBox.append(row)});empty(quickBox,'No personal workouts sent.');
-const fileBox=$('attachments');(files.data||[]).forEach(x=>{const row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4';const title=document.createElement('p');title.className='font-bold';title.textContent=x.title;const meta=document.createElement('p');meta.className='mt-1 text-xs text-zinc-500';meta.textContent=x.category.replaceAll('_',' ')+' · '+x.file_name;const actions=document.createElement('div');actions.className='mt-3 flex gap-3';const open=document.createElement('button');open.type='button';open.className='text-xs font-bold text-sky-300';open.textContent='Open';open.onclick=()=>openAttachment(x);const del=document.createElement('button');del.type='button';del.className='text-xs font-bold text-rose-300';del.textContent='Delete';del.onclick=()=>deleteAttachment(x);actions.append(open,del);row.append(title,meta,actions);fileBox.append(row)});empty(fileBox,'No files shared yet.');const notesBox=$('notes');(notes.data||[]).forEach(x=>{const row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4';const text=document.createElement('p');text.className='text-sm text-zinc-300';text.textContent=x.note_text;const actions=document.createElement('div');actions.className='mt-3 flex gap-3';const edit=document.createElement('button');edit.type='button';edit.className='text-xs font-bold text-amber-300';edit.textContent='Edit';edit.onclick=()=>editNote(x);const del=document.createElement('button');del.type='button';del.className='text-xs font-bold text-rose-300';del.textContent='Delete';del.onclick=()=>deleteNote(x);actions.append(edit,del);row.append(text,actions);notesBox.append(row)});empty(notesBox,'No private notes yet.');$('loading').classList.add('hidden');$('page').classList.remove('hidden')}catch(error){$('loading').classList.add('hidden');$('error').classList.remove('hidden');$('errorText').textContent=error.message||'Unable to load this client.'}}
+const fileBox=$('attachments');(files.data||[]).forEach(x=>{const row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4';const title=document.createElement('p');title.className='font-bold';title.textContent=x.title;const meta=document.createElement('p');meta.className='mt-1 text-xs text-zinc-500';meta.textContent=x.category.replaceAll('_',' ')+' · '+x.file_name;const actions=document.createElement('div');actions.className='mt-3 flex gap-3';const open=document.createElement('button');open.type='button';open.className='text-xs font-bold text-sky-300';open.textContent='Open';open.onclick=()=>openAttachment(x);const del=document.createElement('button');del.type='button';del.className='text-xs font-bold text-rose-300';del.textContent='Delete';del.onclick=()=>deleteAttachment(x);actions.append(open,del);row.append(title,meta,actions);fileBox.append(row)});empty(fileBox,'No files shared yet.');const notesBox=$('notes');(notes.data||[]).forEach(x=>{const row=document.createElement('article');row.className='rounded-xl bg-zinc-950 p-4';const text=document.createElement('p');text.className='text-sm text-zinc-300';text.textContent=x.note_text;const actions=document.createElement('div');actions.className='mt-3 flex gap-3';const edit=document.createElement('button');edit.type='button';edit.className='text-xs font-bold text-amber-300';edit.textContent='Edit';edit.onclick=()=>editNote(x);const del=document.createElement('button');del.type='button';del.className='text-xs font-bold text-rose-300';del.textContent='Delete';del.onclick=()=>deleteNote(x);actions.append(edit,del);row.append(text,actions);notesBox.append(row)});empty(notesBox,'No private notes yet.');$('loading').classList.add('hidden');$('page').classList.remove('hidden');if(location.hash==='#clientMessages'){$('clientMessages').open=true;refreshClientConversation()}}catch(error){$('loading').classList.add('hidden');$('error').classList.remove('hidden');$('errorText').textContent=error.message||'Unable to load this client.'}}
 const showStatus=(text,type='success')=>{const el=$('manageStatus');el.textContent=text;el.className='mt-4 rounded-xl border px-4 py-3 text-sm '+(type==='error'?'border-rose-400/20 text-rose-300':'border-emerald-400/20 text-emerald-300')};
 const num=id=>{const n=Number($(id).value);return Number.isFinite(n)&&n>0?n:null};
 $('clientSessionStart').value=new Date(Date.now()+86400000-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);$('measureDate').value=$('clientQuickDate').value=new Date().toISOString().slice(0,10);
@@ -52,6 +68,110 @@ async function openAttachment(item){const result=await db.storage.from('client-a
 async function deleteAttachment(item){if(!confirm('Delete this attachment?'))return;const removed=await db.storage.from('client-attachments').remove([item.storage_path]);if(removed.error)return showStatus(removed.error.message,'error');const result=await db.from('professional_client_attachments').delete().eq('id',item.id).eq('professional_id',currentUser.id);if(result.error)return showStatus(result.error.message,'error');location.reload()}
 async function editNote(item){const text=prompt('Edit private note',item.note_text);if(text===null||!text.trim())return;const result=await db.from('professional_client_notes').update({note_text:text.trim()}).eq('id',item.id).eq('professional_id',currentUser.id);if(result.error)return showStatus(result.error.message,'error');location.reload()}
 async function deleteNote(item){if(!confirm('Delete this private note?'))return;const result=await db.from('professional_client_notes').delete().eq('id',item.id).eq('professional_id',currentUser.id);if(result.error)return showStatus(result.error.message,'error');location.reload()}
+let activeMessageConnection = null;
+let clientMessagesBusy = false;
+
+function messageFeedback(text, isError = false) {
+  const feedback = $('clientMessageFeedback');
+  feedback.textContent = text;
+  feedback.classList.toggle('text-rose-300', isError);
+  feedback.classList.toggle('text-zinc-300', !isError);
+}
+
+function setClientMessagesBusy(busy) {
+  clientMessagesBusy = busy;
+  $('sendClientMessage').disabled = busy;
+  $('refreshClientMessages').disabled = busy;
+}
+
+async function fetchClientConversation() {
+  const connection = await db.from('message_connections').select('id')
+    .eq('connection_type', 'professional_client')
+    .eq('professional_id', currentUser.id)
+    .eq('client_id', clientId)
+    .eq('status', 'active')
+    .maybeSingle();
+  if (connection.error) throw connection.error;
+  activeMessageConnection = connection.data?.id || null;
+  const history = $('clientConversation');
+  $('sendClientMessageForm').classList.toggle('hidden', !activeMessageConnection);
+  if (!activeMessageConnection) {
+    history.replaceChildren();
+    messageFeedback('Messaging is available while you have an active service connection with this client.');
+    return;
+  }
+
+  const messages = await db.from('direct_messages').select('id,sender_id,body,created_at')
+    .eq('connection_id', activeMessageConnection)
+    .order('created_at', { ascending: false }).order('id', { ascending: false }).limit(100);
+  if (messages.error) throw messages.error;
+  const rows = messages.data || [];
+  history.replaceChildren();
+  for (const item of rows.slice().reverse()) {
+    const mine = item.sender_id === currentUser.id;
+    const bubble = document.createElement('article');
+    bubble.className = 'max-w-[90%] rounded-xl px-4 py-3 text-sm ' +
+      (mine ? 'ml-auto bg-sky-400/15' : 'bg-zinc-800');
+    const label = document.createElement('p');
+    label.className = 'mb-1 text-xs font-bold text-zinc-300';
+    label.textContent = (mine ? 'You' : $('clientName').textContent) + ' · ' + new Date(item.created_at).toLocaleString();
+    const body = document.createElement('p');
+    body.className = 'whitespace-pre-wrap break-words';
+    body.textContent = item.body;
+    bubble.append(label, body);
+    history.append(bubble);
+  }
+  history.scrollTop = history.scrollHeight;
+  messageFeedback(rows.length ? '' : 'No messages yet. Send the first message below.');
+  if ($('clientMessages').open && rows.some(item => item.sender_id !== currentUser.id)) {
+    await db.rpc('mark_connection_messages_read', { connection_uuid: activeMessageConnection });
+  }
+}
+
+async function refreshClientConversation() {
+  if (!currentUser || clientMessagesBusy) return;
+  setClientMessagesBusy(true);
+  try {
+    await fetchClientConversation();
+  } catch {
+    messageFeedback('Could not load the conversation. Select Refresh to try again.', true);
+  } finally {
+    setClientMessagesBusy(false);
+  }
+}
+
+$('jumpToClientMessages').addEventListener('click', () => {
+  $('clientMessages').open = true;
+});
+$('clientMessages').addEventListener('toggle', () => {
+  if ($('clientMessages').open) refreshClientConversation();
+});
+$('refreshClientMessages').onclick = refreshClientConversation;
+$('sendClientMessageForm').onsubmit = async event => {
+  event.preventDefault();
+  const input = $('clientMessageBody');
+  const body = input.value.trim();
+  if (!body || !activeMessageConnection || clientMessagesBusy) return;
+
+  setClientMessagesBusy(true);
+  let sent = false;
+  try {
+    const result = await db.from('direct_messages').insert({
+      connection_id: activeMessageConnection, sender_id: currentUser.id, body
+    });
+    if (result.error) throw result.error;
+    sent = true;
+    if (input.value.trim() === body) input.value = '';
+    await fetchClientConversation();
+  } catch {
+    messageFeedback(sent
+      ? 'Message sent. Select Refresh to reload the conversation.'
+      : 'Could not send your message. Refresh the conversation and try again.', true);
+  } finally {
+    setClientMessagesBusy(false);
+  }
+};
+
 load();
 </script>
 </body></html>
