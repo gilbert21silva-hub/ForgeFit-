@@ -388,7 +388,12 @@ byId('profileForm').addEventListener('input',completion);
       if (!ids.length) {
         const empty = document.createElement('p');
         empty.className = 'rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3';
-        empty.textContent = 'Your service requests, session requests, and connected professionals will appear here.';
+        empty.textContent = 'No professional requests or connections in Client mode yet.';
+        const browse = document.createElement('a');
+        browse.href = '/find-professional';
+        browse.className = 'mt-3 block w-fit font-bold text-violet-300 hover:underline';
+        browse.textContent = 'Find a trainer';
+        empty.append(browse);
         list.append(empty);
         return;
       }
@@ -545,7 +550,7 @@ byId('sessionFormat').onchange=()=>byId('sessionLocationLabel').classList.toggle
     function clientMessageNotice(text,type='success'){const el=byId('clientMessageStatus');el.textContent=text;el.className='rounded-xl border px-4 py-3 text-sm '+(type==='error'?'border-rose-400/20 text-rose-300':'border-emerald-400/20 text-emerald-300')}
     function messageOtherId(row){return row.connection_type==='professional_client'?row.professional_id:(row.client_id===currentUser.id?row.other_client_id:row.client_id)}
     function messageOtherName(row){return messageProfiles[messageOtherId(row)]||'ForgeFit member'}
-    async function loadClientMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))clientMessageNotice(result.error.message,'error');return}messageConnections=result.data||[];const reviewResult=await client.from('professional_reviews').select('connection_id').eq('client_id',currentUser.id);clientProfessionalReviews=reviewResult.error?[]:(reviewResult.data||[]);const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadClientMessages=unreadResult.data||[];const ids=[...new Set(messageConnections.map(messageOtherId).filter(Boolean))];if(ids.length){const profiles=await client.from('profiles').select('id,display_name').in('id',ids);(profiles.data||[]).forEach(p=>messageProfiles[p.id]=p.display_name)}const connectedIds = professionalActivityIds().filter(id => !professionals.some(pro => pro.user_id === id));
+    async function loadClientMessages(){const result=await client.from('message_connections').select('*').or('client_id.eq.'+currentUser.id+',other_client_id.eq.'+currentUser.id).order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))clientMessageNotice(result.error.message,'error');return}messageConnections=result.data||[];const reviewResult=await client.from('professional_reviews').select('connection_id').eq('client_id',currentUser.id);clientProfessionalReviews=reviewResult.error?[]:(reviewResult.data||[]);const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);const clientConnectionIds = new Set(messageConnections.map(row => row.id));unreadClientMessages=(unreadResult.data||[]).filter(row=>clientConnectionIds.has(row.connection_id));const ids=[...new Set(messageConnections.map(messageOtherId).filter(Boolean))];if(ids.length){const profiles=await client.from('profiles').select('id,display_name').in('id',ids);(profiles.data||[]).forEach(p=>messageProfiles[p.id]=p.display_name)}const connectedIds = professionalActivityIds().filter(id => !professionals.some(pro => pro.user_id === id));
       if (connectedIds.length) {
         const result = await client.from('professional_profiles').select('user_id,category,profiles(display_name)')
           .in('user_id', connectedIds).eq('published', true);
