@@ -111,7 +111,7 @@
       </aside>
     </div>
 
-    <section data-client-tab="professionals" class="mt-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-5 sm:p-8"><div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-violet-400">My professional team</p><h2 class="mt-2 text-2xl font-black">Your connected professionals.</h2><p class="mt-2 text-sm text-zinc-400">Quickly find each professional, upcoming sessions, and assigned programs without searching the full dashboard.</p></div><span id="professionalTeamCount" class="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-3 text-xs font-bold text-violet-300">0 professionals</span></div><div id="professionalTeamList" class="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3"><p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3">Professionals appear here after you accept their service terms or they approve a session.</p></div></section>
+    <section data-client-tab="professionals" class="mt-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-5 sm:p-8"><div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-violet-400">My professional team</p><h2 class="mt-2 text-2xl font-black">Your connected professionals.</h2><p class="mt-2 text-sm text-zinc-400">Track your service requests, review terms, and find upcoming sessions and assigned programs.</p></div><span id="professionalTeamCount" class="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-3 text-xs font-bold text-violet-300">0 professionals</span></div><div id="professionalTeamList" class="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3"><p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3">Your service requests, session requests, and connected professionals will appear here.</p></div></section>
 
     <section id="sessions" data-client-tab="sessions" class="mt-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-5 sm:p-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-sky-400">Session requests</p><h2 class="mt-2 text-2xl font-black">Request time with a professional.</h2><p class="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">Choose a professional and preferred time. Requests remain pending until the professional approves, declines, or proposes another time.</p></div><div class="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-xs font-bold text-sky-300">You stay in control before approval</div></div>
@@ -351,17 +351,44 @@ byId('profileForm').addEventListener('input',completion);
       return [...new Set([...connected, ...scheduled].filter(Boolean))];
     }
 
+    function professionalRequestConnections() {
+      return messageConnections.filter(row =>
+        row.connection_type === 'professional_client' &&
+        row.client_id === currentUser?.id &&
+        ['service_requested', 'terms_sent', 'pending'].includes(row.status)
+      );
+    }
+
+    function pendingProfessionalSessions() {
+      return sessionRequests.filter(row =>
+        ['pending', 'reschedule_proposed', 'client_confirmation_pending'].includes(row.status)
+      );
+    }
+
+    function professionalActivityIds() {
+      return [...new Set([
+        ...professionalTeamIds(),
+        ...professionalRequestConnections().map(row => row.professional_id),
+        ...pendingProfessionalSessions().map(row => row.professional_id)
+      ].filter(Boolean))];
+    }
+
     function renderProfessionalTeam() {
       const list = byId('professionalTeamList');
       list.replaceChildren();
-      const ids = professionalTeamIds();
+      const ids = professionalActivityIds();
       const connections = new Map(activeProfessionalConnections().map(row => [row.professional_id, row]));
+      const requestsByProfessional = new Map();
+      for (const request of professionalRequestConnections()) {
+        if (!requestsByProfessional.has(request.professional_id)) requestsByProfessional.set(request.professional_id, request);
+      }
+      const pendingSessions = pendingProfessionalSessions();
       byId('professionalTeamCount').textContent = ids.length + (ids.length === 1 ? ' professional' : ' professionals');
 
       if (!ids.length) {
         const empty = document.createElement('p');
         empty.className = 'rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3';
-        empty.textContent = 'Professionals appear here after you accept their service terms or they approve a session.';
+        empty.textContent = 'Your service requests, session requests, and connected professionals will appear here.';
         list.append(empty);
         return;
       }
@@ -389,6 +416,14 @@ byId('profileForm').addEventListener('input',completion);
           row.professional_id === id && row.status === 'active' && assignedPrograms.some(program => program.id === row.program_id)
         );
         programCount.textContent = programs.length + (programs.length === 1 ? ' active assigned program' : ' active assigned programs');
+        const request = requestsByProfessional.get(id);
+        const pendingCount = pendingSessions.filter(row => row.professional_id === id).length;
+        const activity = document.createElement('p');
+        activity.className = 'mt-3 text-sm font-semibold text-amber-300';
+        const serviceStatus = request?.status === 'terms_sent' ? 'Service terms ready to review'
+          : request ? 'Service request sent' : '';
+        const sessionStatus = pendingCount ? pendingCount + (pendingCount === 1 ? ' session request in progress' : ' session requests in progress') : '';
+        activity.textContent = [serviceStatus, sessionStatus].filter(Boolean).join(' · ');
         const actions = document.createElement('div');
         actions.className = 'mt-4 flex flex-wrap gap-3 text-xs font-bold text-violet-300';
         if (profile) {
@@ -397,11 +432,14 @@ byId('profileForm').addEventListener('input',completion);
           link.textContent = 'View profile';
           actions.append(link);
         }
-        const connection = connections.get(id);
+        const connection = connections.get(id) || request;
         if (connection) {
           const message = document.createElement('button');
           message.type = 'button';
-          message.textContent = 'Message';
+          const unread = unreadClientMessages.filter(item => item.connection_id === connection.id).length;
+          message.textContent = connection.status === 'terms_sent' ? 'Review service terms'
+            : connection.status !== 'active' ? 'View request'
+            : unread ? 'Message (' + unread + ' unread)' : 'Message';
           message.onclick = () => {
             showClientTab('messages');
             openClientMessage(connection);
@@ -421,7 +459,16 @@ byId('profileForm').addEventListener('input',completion);
           };
           actions.append(schedule);
         }
-        card.append(name, category, meta, programCount, actions);
+        if (pendingCount) {
+          const sessions = document.createElement('button');
+          sessions.type = 'button';
+          sessions.textContent = 'View session requests';
+          sessions.onclick = () => showClientTab('sessions');
+          actions.append(sessions);
+        }
+        card.append(name, category);
+        if (activity.textContent) card.append(activity);
+        card.append(meta, programCount, actions);
         list.append(card);
       }
     }
@@ -498,7 +545,7 @@ byId('sessionFormat').onchange=()=>byId('sessionLocationLabel').classList.toggle
     function clientMessageNotice(text,type='success'){const el=byId('clientMessageStatus');el.textContent=text;el.className='rounded-xl border px-4 py-3 text-sm '+(type==='error'?'border-rose-400/20 text-rose-300':'border-emerald-400/20 text-emerald-300')}
     function messageOtherId(row){return row.connection_type==='professional_client'?row.professional_id:(row.client_id===currentUser.id?row.other_client_id:row.client_id)}
     function messageOtherName(row){return messageProfiles[messageOtherId(row)]||'ForgeFit member'}
-    async function loadClientMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))clientMessageNotice(result.error.message,'error');return}messageConnections=result.data||[];const reviewResult=await client.from('professional_reviews').select('connection_id').eq('client_id',currentUser.id);clientProfessionalReviews=reviewResult.error?[]:(reviewResult.data||[]);const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadClientMessages=unreadResult.data||[];const ids=[...new Set(messageConnections.map(messageOtherId).filter(Boolean))];if(ids.length){const profiles=await client.from('profiles').select('id,display_name').in('id',ids);(profiles.data||[]).forEach(p=>messageProfiles[p.id]=p.display_name)}const connectedIds = professionalTeamIds().filter(id => !professionals.some(pro => pro.user_id === id));
+    async function loadClientMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))clientMessageNotice(result.error.message,'error');return}messageConnections=result.data||[];const reviewResult=await client.from('professional_reviews').select('connection_id').eq('client_id',currentUser.id);clientProfessionalReviews=reviewResult.error?[]:(reviewResult.data||[]);const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadClientMessages=unreadResult.data||[];const ids=[...new Set(messageConnections.map(messageOtherId).filter(Boolean))];if(ids.length){const profiles=await client.from('profiles').select('id,display_name').in('id',ids);(profiles.data||[]).forEach(p=>messageProfiles[p.id]=p.display_name)}const connectedIds = professionalActivityIds().filter(id => !professionals.some(pro => pro.user_id === id));
       if (connectedIds.length) {
         const result = await client.from('professional_profiles').select('user_id,category,profiles(display_name)')
           .in('user_id', connectedIds).eq('published', true);
