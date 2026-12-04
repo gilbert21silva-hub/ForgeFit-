@@ -111,7 +111,7 @@
       </aside>
     </div>
 
-    <section data-client-tab="professionals" class="mt-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-5 sm:p-8"><div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-violet-400">My professional team</p><h2 class="mt-2 text-2xl font-black">Your connected professionals.</h2><p class="mt-2 text-sm text-zinc-400">Quickly find each professional, upcoming sessions, and assigned programs without searching the full dashboard.</p></div><span id="professionalTeamCount" class="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-3 text-xs font-bold text-violet-300">0 professionals</span></div><div id="professionalTeamList" class="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3"><p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3">Approved professionals will appear here.</p></div></section>
+    <section data-client-tab="professionals" class="mt-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-5 sm:p-8"><div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-violet-400">My professional team</p><h2 class="mt-2 text-2xl font-black">Your connected professionals.</h2><p class="mt-2 text-sm text-zinc-400">Quickly find each professional, upcoming sessions, and assigned programs without searching the full dashboard.</p></div><span id="professionalTeamCount" class="rounded-xl border border-violet-400/20 bg-violet-400/5 px-4 py-3 text-xs font-bold text-violet-300">0 professionals</span></div><div id="professionalTeamList" class="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3"><p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3">Professionals appear here after you accept their service terms or they approve a session.</p></div></section>
 
     <section id="sessions" data-client-tab="sessions" class="mt-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-5 sm:p-8">
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-sky-400">Session requests</p><h2 class="mt-2 text-2xl font-black">Request time with a professional.</h2><p class="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">Choose a professional and preferred time. Requests remain pending until the professional approves, declines, or proposes another time.</p></div><div class="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-xs font-bold text-sky-300">You stay in control before approval</div></div>
@@ -224,7 +224,7 @@ function revealClientMobileTab(tab) {
   else if (button.right > strip.right) clientTabStrip.scrollBy({ left: button.right - strip.right });
 }
 
-function showClientTab(tab,updateUrl=true){const valid=['overview','profile','professionals','sessions','programs','billing','nutrition','progress','media','messages'];if(!valid.includes(tab))tab='overview';document.querySelectorAll('[data-client-tab]').forEach(section=>section.classList.toggle('hidden',section.dataset.clientTab!==tab));document.querySelectorAll('[data-client-nav]').forEach(button=>{const active=button.dataset.clientNav===tab;button.className='w-full rounded-xl px-4 py-3 text-left text-sm '+(active?'bg-sky-400 font-black text-zinc-950':'font-bold text-zinc-300 hover:bg-zinc-900')});document.querySelectorAll('[data-client-mobile-nav]').forEach(button=>{const active=button.dataset.clientMobileNav===tab;button.className='shrink-0 rounded-lg px-4 py-2 text-xs '+(active?'bg-sky-400 font-black text-zinc-950':'border border-white/10 font-bold text-zinc-300')});revealClientMobileTab(tab);if(updateUrl){const url=new URL(location.href);url.searchParams.set('tab',tab);history.replaceState({},'',url)}window.scrollTo({top:0,behavior:'smooth'});}
+function showClientTab(tab,updateUrl=true){const valid=['overview','profile','professionals','sessions','programs','billing','nutrition','progress','media','messages'];if(!valid.includes(tab))tab='overview';document.querySelectorAll('[data-client-tab]').forEach(section=>section.classList.toggle('hidden',section.dataset.clientTab!==tab));document.querySelectorAll('[data-client-nav]').forEach(button=>{const active=button.dataset.clientNav===tab;button.className='w-full rounded-xl px-4 py-3 text-left text-sm '+(active?'bg-sky-400 font-black text-zinc-950':'font-bold text-zinc-300 hover:bg-zinc-900')});document.querySelectorAll('[data-client-mobile-nav]').forEach(button=>{const active=button.dataset.clientMobileNav===tab;button.className='shrink-0 rounded-lg px-4 py-2 text-xs '+(active?'bg-sky-400 font-black text-zinc-950':'border border-white/10 font-bold text-zinc-300')});revealClientMobileTab(tab);if(updateUrl){const url=new URL(location.href);url.searchParams.set('tab',tab);history.replaceState({},'',url)}window.scrollTo({top:0,behavior:'smooth'});if(tab==='professionals'&&updateUrl&&currentUser)loadClientMessages();}
 document.querySelectorAll('[data-client-nav]').forEach(button=>button.onclick=()=>showClientTab(button.dataset.clientNav));document.querySelectorAll('[data-client-mobile-nav]').forEach(button=>button.onclick=()=>showClientTab(button.dataset.clientMobileNav));
 document.querySelectorAll('#clientSidebar button').forEach(button=>button.className='w-full rounded-xl px-4 py-3 text-left text-sm font-bold text-zinc-300 hover:bg-zinc-900');document.querySelectorAll('#clientMobileNav button').forEach(button=>button.className='shrink-0 rounded-lg border border-white/10 px-4 py-2 text-xs font-bold text-zinc-300');
 
@@ -297,7 +297,11 @@ byId('profileForm').addEventListener('input',completion);
     byId('chartMetric').onchange=renderProgressChart;
     function renderMeasurements(){const units=byId('unitSystem').value,latest=measurements[0];byId('measurementCount').textContent=measurements.length;byId('latestWeight').textContent=latest?displayWeight(latest.weight_kg,units):'—';byId('latestBodyFat').textContent=latest?.body_fat_percentage?Number(latest.body_fat_percentage).toFixed(1)+'%':'—';byId('latestWaist').textContent=latest?displayLength(latest.waist_cm,units):'—';const history=byId('measurementHistory');history.replaceChildren();if(!measurements.length){history.innerHTML='<p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500">No progress entries yet.</p>';return}measurements.forEach(entry=>{const card=document.createElement('article');card.className='rounded-xl border border-white/10 bg-zinc-950 p-4';const top=document.createElement('div');top.className='flex items-start justify-between gap-4';const info=document.createElement('div'),date=document.createElement('p'),summary=document.createElement('p');date.className='font-bold';date.textContent=new Date(entry.measured_at+'T12:00:00').toLocaleDateString();summary.className='mt-1 text-sm text-zinc-400';summary.textContent=[displayWeight(entry.weight_kg,units),entry.body_fat_percentage?Number(entry.body_fat_percentage).toFixed(1)+'% · '+methodLabel(entry.measurement_method):null,entry.waist_cm?'Waist '+displayLength(entry.waist_cm,units):null].filter(Boolean).join(' · ');info.append(date,summary);const actions=document.createElement('div');actions.className='flex gap-3';const edit=document.createElement('button');edit.type='button';edit.className='text-xs font-bold text-amber-300';edit.textContent='Edit';edit.onclick=()=>editMeasurement(entry.id);const remove=document.createElement('button');remove.type='button';remove.className='text-xs font-bold text-rose-300';remove.textContent='Delete';remove.onclick=()=>deleteMeasurement(entry.id);actions.append(edit,remove);top.append(info,actions);card.append(top);if(entry.notes){const notes=document.createElement('p');notes.className='mt-3 text-xs leading-5 text-zinc-500';notes.textContent=entry.notes;card.append(notes)}card.append(shareButton('measurement',entry.id));history.append(card)});renderProgressChart()}
     const localDateTimeValue=value=>{const date=value?new Date(value):new Date(Date.now()+30*60*1000);return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16)};
-    const professionalName=id=>{const p=professionals.find(item=>item.user_id===id);return p?.profiles?.display_name||'ForgeFit professional'};
+    function professionalTeamProfile(id) {
+      return professionals.find(pro => pro.user_id === id) || connectedProfessionalProfiles.get(id);
+    }
+    const professionalName = id =>
+      professionalTeamProfile(id)?.profiles?.display_name || messageProfiles[id] || 'ForgeFit professional';
     const sessionStatusLabel=status=>({pending:'Pending approval',approved:'Approved',declined:'Declined',reschedule_proposed:'New time proposed',cancelled:'Cancelled',client_confirmation_pending:'Professional proposal'})[status]||status;
     function setSessionStatus(message,type='success'){setBoxStatus('sessionStatus',message,type)}
     function resetSessionForm(){editingSessionId=null;byId('sessionForm').reset();byId('sessionStart').value=localDateTimeValue();byId('sessionStart').min=localDateTimeValue();byId('sessionDuration').value='60';byId('sessionButton').textContent='Send session request';byId('cancelSessionEdit').classList.add('hidden');byId('sessionLocationLabel').classList.add('hidden')}
@@ -328,10 +332,99 @@ byId('profileForm').addEventListener('input',completion);
       const requestStatuses=['pending','reschedule_proposed','client_confirmation_pending'],requests=sessionRequests.filter(item=>requestStatuses.includes(item.status)).sort((a,b)=>new Date(a.requested_start_at)-new Date(b.requested_start_at)),paymentItems=clientBillingRecords.filter(item=>Number(item.amount_paid||0)<Number(item.total_amount||0)).sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at));
       const attentionItems=[...requests.map(item=>({kind:'request',item,date:new Date(item.requested_start_at)})),...paymentItems.map(item=>({kind:'payment',item,date:new Date(item.updated_at||item.created_at)}))].sort((a,b)=>b.date-a.date).slice(0,3);
       requestBox.innerHTML=attentionItems.length?attentionItems.map(entry=>entry.kind==='request'?'<button type="button" class="block w-full rounded-xl border border-white/10 bg-zinc-950 p-3 text-left hover:border-amber-400/30" onclick="showClientTab(\'sessions\')"><span class="flex items-center justify-between gap-2"><span class="text-sm font-bold">'+esc(entry.item.session_type)+'</span><span class="text-[10px] font-bold uppercase text-amber-300">'+esc(sessionStatusLabel(entry.item.status))+'</span></span><span class="mt-1 block text-xs text-zinc-400">'+esc(professionalName(entry.item.professional_id))+' · '+new Date(entry.item.requested_start_at).toLocaleDateString()+'</span></button>':'<button type="button" class="block w-full rounded-xl border border-white/10 bg-zinc-950 p-3 text-left hover:border-emerald-400/30" onclick="showClientTab(\'billing\')"><span class="flex items-center justify-between gap-2"><span class="text-sm font-bold">'+esc(entry.item.title)+'</span><span class="text-[10px] font-bold uppercase text-emerald-300">Payment</span></span><span class="mt-1 block text-xs text-zinc-400">'+esc(billingProfessionalNames[entry.item.professional_id]||'ForgeFit professional')+' · '+clientMoney(Math.max(0,Number(entry.item.total_amount)-Number(entry.item.amount_paid)))+' remaining</span></button>').join(''):'<p class="rounded-xl border border-dashed border-zinc-700 p-4 text-sm text-zinc-500">You have no requests or payment balances needing attention.</p>';
-      const professionalIds=[...new Set([...sessionRequests.filter(item=>item.status==='approved').map(item=>item.professional_id),...programAssignments.filter(item=>item.status==='active').map(item=>item.professional_id)].filter(Boolean))].slice(0,3);
-      professionalBox.innerHTML=professionalIds.length?professionalIds.map(id=>{const profile=professionals.find(item=>item.user_id===id),next=upcoming.find(item=>item.professional_id===id);return '<button type="button" class="block w-full rounded-xl border border-white/10 bg-zinc-950 p-3 text-left hover:border-violet-400/30" onclick="showClientTab(\'professionals\')"><span class="block text-sm font-bold">'+esc(professionalName(id))+'</span><span class="mt-1 block text-xs text-violet-300">'+esc(profile?.category||'ForgeFit professional')+'</span><span class="mt-1 block text-xs text-zinc-500">'+(next?'Next session '+new Date(next.requested_start_at).toLocaleDateString():'Connected to your ForgeFit journey')+'</span></button>'}).join(''):'<p class="rounded-xl border border-dashed border-zinc-700 p-4 text-sm text-zinc-500">Approved professionals and active program coaches will appear here.</p>';
+      const professionalIds=[...new Set([...professionalTeamIds(),...programAssignments.filter(item=>item.status==='active').map(item=>item.professional_id)].filter(Boolean))].slice(0,3);
+      professionalBox.innerHTML=professionalIds.length?professionalIds.map(id=>{const profile=professionalTeamProfile(id),next=upcoming.find(item=>item.professional_id===id);return '<button type="button" class="block w-full rounded-xl border border-white/10 bg-zinc-950 p-3 text-left hover:border-violet-400/30" onclick="showClientTab(\'professionals\')"><span class="block text-sm font-bold">'+esc(professionalName(id))+'</span><span class="mt-1 block text-xs text-violet-300">'+esc(profile?.category||'ForgeFit professional')+'</span><span class="mt-1 block text-xs text-zinc-500">'+(next?'Next session '+new Date(next.requested_start_at).toLocaleDateString():'Connected to your ForgeFit journey')+'</span></button>'}).join(''):'<p class="rounded-xl border border-dashed border-zinc-700 p-4 text-sm text-zinc-500">Approved professionals and active program coaches will appear here.</p>';
     }
-    function renderProfessionalTeam(){const list=byId('professionalTeamList');if(!list)return;list.replaceChildren();const ids=[...new Set(sessionRequests.filter(x=>x.status==='approved').map(x=>x.professional_id))];byId('professionalTeamCount').textContent=ids.length+' professional'+(ids.length===1?'':'s');if(!ids.length){list.innerHTML='<p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3">Approved professionals will appear here.</p>';return}ids.forEach(id=>{const card=document.createElement('article');card.className='rounded-2xl border border-white/10 bg-zinc-950 p-4';const name=document.createElement('h3');name.className='font-black';name.textContent=professionalName(id);const profile=professionals.find(x=>x.user_id===id),category=document.createElement('p');category.className='mt-1 text-xs text-violet-300';category.textContent=profile?.category||'ForgeFit professional';const related=sessionRequests.filter(x=>x.professional_id===id),upcoming=related.filter(x=>x.status==='approved'&&new Date(x.requested_start_at)>new Date()).sort((a,b)=>new Date(a.requested_start_at)-new Date(b.requested_start_at))[0],meta=document.createElement('p');meta.className='mt-3 text-xs text-zinc-400';meta.textContent=upcoming?'Next session: '+new Date(upcoming.requested_start_at).toLocaleString():related.filter(x=>x.status==='approved').length+' approved session(s)';const programs=programAssignments.filter(x=>x.professional_id===id&&assignedPrograms.some(p=>p.id===x.program_id)&&x.status==='active'),programCount=document.createElement('p');programCount.className='mt-1 text-xs text-zinc-500';programCount.textContent=programs.length+' active assigned program(s)';const button=document.createElement('button');button.type='button';button.className='mt-4 rounded-lg border border-violet-400/30 px-3 py-2 text-xs font-bold text-violet-300';button.textContent='Request another session';button.onclick=()=>{byId('sessionProfessional').value=id;renderProfessionalAvailability();renderClientCalendar();byId('sessionForm').scrollIntoView({behavior:'smooth',block:'start'})};card.append(name,category,meta,programCount,button);list.append(card)})}
+    const connectedProfessionalProfiles = new Map();
+
+    function activeProfessionalConnections() {
+      return messageConnections.filter(row =>
+        row.connection_type === 'professional_client' &&
+        row.client_id === currentUser?.id &&
+        row.status === 'active'
+      );
+    }
+
+    function professionalTeamIds() {
+      const connected = activeProfessionalConnections().map(row => row.professional_id);
+      const scheduled = sessionRequests.filter(row => row.status === 'approved').map(row => row.professional_id);
+      return [...new Set([...connected, ...scheduled].filter(Boolean))];
+    }
+
+    function renderProfessionalTeam() {
+      const list = byId('professionalTeamList');
+      list.replaceChildren();
+      const ids = professionalTeamIds();
+      const connections = new Map(activeProfessionalConnections().map(row => [row.professional_id, row]));
+      byId('professionalTeamCount').textContent = ids.length + (ids.length === 1 ? ' professional' : ' professionals');
+
+      if (!ids.length) {
+        const empty = document.createElement('p');
+        empty.className = 'rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500 md:col-span-2 xl:col-span-3';
+        empty.textContent = 'Professionals appear here after you accept their service terms or they approve a session.';
+        list.append(empty);
+        return;
+      }
+
+      for (const id of ids) {
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl border border-white/10 bg-zinc-950 p-4';
+        const profile = professionalTeamProfile(id);
+        const name = document.createElement('h3');
+        name.className = 'font-black';
+        name.textContent = professionalName(id);
+        const category = document.createElement('p');
+        category.className = 'mt-1 text-xs text-violet-300';
+        category.textContent = profile?.category || 'ForgeFit professional';
+        const approved = sessionRequests.filter(row => row.professional_id === id && row.status === 'approved');
+        const upcoming = approved.filter(row => new Date(row.requested_start_at) > new Date())
+          .sort((a, b) => new Date(a.requested_start_at) - new Date(b.requested_start_at))[0];
+        const meta = document.createElement('p');
+        meta.className = 'mt-3 text-xs text-zinc-400';
+        meta.textContent = upcoming ? 'Next session: ' + new Date(upcoming.requested_start_at).toLocaleString()
+          : approved.length + (approved.length === 1 ? ' approved session' : ' approved sessions');
+        const programCount = document.createElement('p');
+        programCount.className = 'mt-1 text-xs text-zinc-500';
+        const programs = programAssignments.filter(row =>
+          row.professional_id === id && row.status === 'active' && assignedPrograms.some(program => program.id === row.program_id)
+        );
+        programCount.textContent = programs.length + (programs.length === 1 ? ' active assigned program' : ' active assigned programs');
+        const actions = document.createElement('div');
+        actions.className = 'mt-4 flex flex-wrap gap-3 text-xs font-bold text-violet-300';
+        if (profile) {
+          const link = document.createElement('a');
+          link.href = '/professional-profile?id=' + encodeURIComponent(id);
+          link.textContent = 'View profile';
+          actions.append(link);
+        }
+        const connection = connections.get(id);
+        if (connection) {
+          const message = document.createElement('button');
+          message.type = 'button';
+          message.textContent = 'Message';
+          message.onclick = () => {
+            showClientTab('messages');
+            openClientMessage(connection);
+          };
+          actions.append(message);
+        }
+        if (professionals.some(pro => pro.user_id === id)) {
+          const schedule = document.createElement('button');
+          schedule.type = 'button';
+          schedule.textContent = 'Request a session';
+          schedule.onclick = () => {
+            showClientTab('sessions');
+            byId('sessionProfessional').value = id;
+            renderProfessionalAvailability();
+            renderClientCalendar();
+            byId('sessionForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          actions.append(schedule);
+        }
+        card.append(name, category, meta, programCount, actions);
+        list.append(card);
+      }
+    }
     function renderSessions(){
       const list=byId('sessionList'),now=Date.now();list.replaceChildren();renderClientCalendar();renderProfessionalTeam();renderOverviewPreviews();renderClientNotifications();byId('upcomingSessionCount').textContent=sessionRequests.filter(item=>item.status==='approved'&&new Date(item.requested_start_at).getTime()>now).length;
       if(!sessionRequests.length){list.innerHTML='<p class="rounded-xl border border-dashed border-zinc-700 p-5 text-sm text-zinc-500">No session requests yet.</p>';return}
@@ -405,7 +498,16 @@ byId('sessionFormat').onchange=()=>byId('sessionLocationLabel').classList.toggle
     function clientMessageNotice(text,type='success'){const el=byId('clientMessageStatus');el.textContent=text;el.className='rounded-xl border px-4 py-3 text-sm '+(type==='error'?'border-rose-400/20 text-rose-300':'border-emerald-400/20 text-emerald-300')}
     function messageOtherId(row){return row.connection_type==='professional_client'?row.professional_id:(row.client_id===currentUser.id?row.other_client_id:row.client_id)}
     function messageOtherName(row){return messageProfiles[messageOtherId(row)]||'ForgeFit member'}
-    async function loadClientMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))clientMessageNotice(result.error.message,'error');return}messageConnections=result.data||[];const reviewResult=await client.from('professional_reviews').select('connection_id').eq('client_id',currentUser.id);clientProfessionalReviews=reviewResult.error?[]:(reviewResult.data||[]);const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadClientMessages=unreadResult.data||[];const ids=[...new Set(messageConnections.map(messageOtherId).filter(Boolean))];if(ids.length){const profiles=await client.from('profiles').select('id,display_name').in('id',ids);(profiles.data||[]).forEach(p=>messageProfiles[p.id]=p.display_name)}populateServiceRequestProfessionals();renderClientMessageConnections();renderClientNotifications()}
+    async function loadClientMessages(){const result=await client.from('message_connections').select('*').order('updated_at',{ascending:false});if(result.error){if(!/message_connections/.test(result.error.message))clientMessageNotice(result.error.message,'error');return}messageConnections=result.data||[];const reviewResult=await client.from('professional_reviews').select('connection_id').eq('client_id',currentUser.id);clientProfessionalReviews=reviewResult.error?[]:(reviewResult.data||[]);const unreadResult=await client.from('direct_messages').select('id,connection_id,sender_id,created_at').is('read_at',null).neq('sender_id',currentUser.id);unreadClientMessages=unreadResult.data||[];const ids=[...new Set(messageConnections.map(messageOtherId).filter(Boolean))];if(ids.length){const profiles=await client.from('profiles').select('id,display_name').in('id',ids);(profiles.data||[]).forEach(p=>messageProfiles[p.id]=p.display_name)}const connectedIds = professionalTeamIds().filter(id => !professionals.some(pro => pro.user_id === id));
+      if (connectedIds.length) {
+        const result = await client.from('professional_profiles').select('user_id,category,profiles(display_name)')
+          .in('user_id', connectedIds).eq('published', true);
+        if (!result.error) {
+          connectedProfessionalProfiles.clear();
+          for (const pro of result.data || []) connectedProfessionalProfiles.set(pro.user_id, pro);
+        }
+      } else connectedProfessionalProfiles.clear();
+      populateServiceRequestProfessionals();renderClientMessageConnections();renderProfessionalTeam();renderOverviewPreviews();renderClientNotifications()}
 
     function populateServiceRequestProfessionals() {
       const select = byId('messageProfessional');
